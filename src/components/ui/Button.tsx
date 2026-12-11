@@ -1,0 +1,83 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+
+type ButtonVariant = "primary" | "secondary" | "ghost";
+
+interface ButtonProps {
+  href?: string;
+  onClick?: () => void;
+  type?: "button" | "submit" | "reset";
+  variant?: ButtonVariant;
+  children: ReactNode;
+  className?: string;
+  showArrow?: boolean;
+  external?: boolean;
+  disabled?: boolean;
+}
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary:
+    "inline-flex items-center justify-center gap-3 h-[52px] px-7 bg-silver text-midnight hover:bg-ice font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] rounded-none transition-colors duration-200",
+  secondary:
+    "inline-flex items-center justify-center gap-3 h-[52px] px-7 border border-silver/60 text-ice hover:bg-silver/10 hover:border-silver font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] rounded-none transition-colors duration-200",
+  ghost:
+    "inline-flex items-center gap-2.5 py-2 text-ice hover:text-silver font-sans text-xs sm:text-[13px] font-medium uppercase tracking-[0.12em] relative after:content-[''] after:absolute after:left-0 after:bottom-1 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-300 hover:after:scale-x-100 transition-colors duration-200",
+};
+
+export function Button({
+  href,
+  onClick,
+  type = "button",
+  variant = "primary",
+  children,
+  className = "",
+  showArrow = true,
+  external = false,
+  disabled = false,
+}: ButtonProps) {
+  const classes = `group ${variantClasses[variant]} ${disabled ? "opacity-50 pointer-events-none" : ""} ${className}`;
+
+  const content = (
+    <>
+      <span>{children}</span>
+      {showArrow && (
+        <ArrowRight
+          aria-hidden="true"
+          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+        />
+      )}
+    </>
+  );
+
+  if (href) {
+    if (external || href.startsWith("mailto:") || href.startsWith("http")) {
+      return (
+        <a
+          href={href}
+          className={classes}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+        >
+          {content}
+        </a>
+      );
+    }
+    return (
+      <Link href={href} className={classes}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={classes}
+    >
+      {content}
+    </button>
+  );
+}

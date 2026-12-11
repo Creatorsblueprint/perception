@@ -1,0 +1,122 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/src/lib/metadata";
+import { SERVICES, ECOSYSTEM_DIMENSIONS } from "@/src/content/services";
+import { Container } from "@/src/components/layout/Container";
+import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
+import { Eyebrow } from "@/src/components/ui/Eyebrow";
+import { Button } from "@/src/components/ui/Button";
+import { ServiceIndex } from "@/src/components/sections/ServiceIndex";
+import { CTABanner } from "@/src/components/sections/CTABanner";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Reputation & Communications Services",
+  description:
+    "Explore Perception's seven advisory services spanning protection, crisis response, digital reputation, media outreach, creator amplification, personal positioning, and private advisory.",
+  path: "/services/",
+});
+
+export default function ServicesOverviewPage() {
+  return (
+    <>
+      <section className="pt-32 sm:pt-40 pb-20 sm:pb-24 bg-midnight border-b border-charcoal">
+        <Container>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services/" },
+            ]}
+          />
+          <Eyebrow className="mb-5">Advisory Capabilities</Eyebrow>
+          <h1 className="text-display text-ice max-w-4xl">
+            Every Reputation. A Different Strategy.
+          </h1>
+          <p className="mt-6 text-lg text-platinum max-w-2xl leading-relaxed">
+            Our work spans seven specialised practices designed to safeguard,
+            restore, and elevate public standing—individually or as an integrated
+            private mandate.
+          </p>
+        </Container>
+      </section>
+
+      <section className="bg-navy py-20 sm:py-28 border-b border-charcoal">
+        <Container>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <Eyebrow className="mb-3">01 — Advisory Index</Eyebrow>
+              <h2 className="text-section text-ice">Seven Practice Areas</h2>
+            </div>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-silver">
+              Select a discipline for full scope & FAQs
+            </p>
+          </div>
+
+          <ServiceIndex
+            rows={SERVICES.map((service) => ({
+              index: service.index,
+              title: service.title,
+              description: service.shortDescription,
+              href: `/services/${service.slug}/`,
+              tag: service.ecosystemLabel,
+            }))}
+          />
+        </Container>
+      </section>
+
+      <section className="bg-midnight py-20 sm:py-28 border-b border-charcoal">
+        <Container>
+          <Eyebrow className="mb-4">02 — The Ecosystem Map</Eyebrow>
+          <h2 className="text-section text-ice mb-12">
+            Seven Dimensions of Reputation Management.
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
+            {ECOSYSTEM_DIMENSIONS.map((dim) => (
+              <div
+                key={dim.name}
+                className="border-r border-b border-charcoal p-7 flex flex-col justify-between bg-navy/30"
+              >
+                <div>
+                  <span className="font-mono text-xs text-silver">
+                    {dim.index}
+                  </span>
+                  <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
+                    {dim.name}
+                  </h3>
+                  <p className="text-sm text-platinum/90 leading-relaxed">
+                    {dim.description}
+                  </p>
+                </div>
+                <div className="mt-6">
+                  <Button
+                    href={`/services/${dim.serviceSlug}/`}
+                    variant="ghost"
+                  >
+                    View Practice
+                  </Button>
+                </div>
+              </div>
+            ))}
+            <div className="border-r border-b border-charcoal p-7 flex flex-col justify-between bg-slate/20">
+              <div>
+                <span className="font-mono text-xs text-silver">DISCREET</span>
+                <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
+                  Not sure where to begin?
+                </h3>
+                <p className="text-sm text-platinum/90 leading-relaxed">
+                  Every engagement begins with a confidential consultation to
+                  assess your circumstances and objectives.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button href="/contact/" variant="ghost">
+                  Speak With Us
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <CTABanner />
+    </>
+  );
+}
