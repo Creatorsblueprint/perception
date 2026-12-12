@@ -19,28 +19,54 @@ export function ApertureGraphic({
       className={`pointer-events-none select-none ${className}`}
     >
       <div className="relative flex items-center justify-center w-full h-full">
-        <div
+        <motion.div
           className={`absolute rounded-full aperture-glow ${
             size === "hero" ? "w-[680px] h-[680px]" : "w-[560px] h-[560px]"
           }`}
+          animate={
+            reduceMotion
+              ? undefined
+              : {
+                  opacity: [0.65, 1, 0.65],
+                  scale: [0.97, 1.04, 0.97],
+                }
+          }
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  duration: 12,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+          }
         />
+
         <motion.svg
           viewBox="0 0 600 600"
           fill="none"
           className="w-full h-full max-w-[640px] max-h-[640px]"
-          initial={reduceMotion ? false : { opacity: 0.35, scale: 1.06, rotate: -6 }}
-          animate={reduceMotion ? undefined : { opacity: 1, scale: 1, rotate: 0 }}
+          initial={reduceMotion ? false : { opacity: 0.35, scale: 1.05 }}
+          animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Outer calibration ring */}
-          <circle
+          {/* Outer calibration ring — slow perpetual clockwise drift */}
+          <motion.circle
             cx="300"
             cy="300"
             r="276"
             stroke="#2E3D4E"
             strokeWidth="1"
             strokeDasharray="3 8"
+            style={{ transformOrigin: "300px 300px" }}
+            animate={reduceMotion ? undefined : { rotate: 360 }}
+            transition={
+              reduceMotion
+                ? undefined
+                : { duration: 96, repeat: Infinity, ease: "linear" }
+            }
           />
+
           {/* Primary lens ring */}
           <circle
             cx="300"
@@ -49,70 +75,101 @@ export function ApertureGraphic({
             stroke="#2E3D4E"
             strokeWidth="1"
           />
-          {/* Secondary focal arc */}
-          <circle
+
+          {/* Secondary focal arc — counter-clockwise sweep + subtle focus breathe */}
+          <motion.circle
             cx="300"
             cy="300"
             r="182"
             stroke="#94A0B0"
-            strokeOpacity="0.28"
+            strokeOpacity="0.32"
             strokeWidth="1"
             strokeDasharray="180 60 40 40"
+            style={{ transformOrigin: "300px 300px" }}
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    rotate: -360,
+                    scale: [1, 1.028, 0.985, 1],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? undefined
+                : {
+                    rotate: { duration: 68, repeat: Infinity, ease: "linear" },
+                    scale: { duration: 14, repeat: Infinity, ease: "easeInOut" },
+                  }
+            }
           />
-          {/* Inner precision ring */}
-          <circle
+
+          {/* Inner precision ring — soft counter-phase focal pull */}
+          <motion.circle
             cx="300"
             cy="300"
             r="128"
             stroke="#606E7E"
-            strokeOpacity="0.35"
             strokeWidth="1"
+            style={{ transformOrigin: "300px 300px" }}
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    scale: [1, 0.955, 1.02, 1],
+                    strokeOpacity: [0.3, 0.65, 0.3],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? undefined
+                : { duration: 10, repeat: Infinity, ease: "easeInOut" }
+            }
           />
-          {/* Core aperture dot & crosshairs */}
-          <circle
+
+          {/* Core aperture ring — subtle focus lock */}
+          <motion.circle
             cx="300"
             cy="300"
             r="56"
             stroke="#94A0B0"
-            strokeOpacity="0.22"
             strokeWidth="1"
+            style={{ transformOrigin: "300px 300px" }}
+            animate={
+              reduceMotion
+                ? undefined
+                : {
+                    scale: [1, 1.1, 1],
+                    strokeOpacity: [0.22, 0.56, 0.22],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? undefined
+                : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+            }
           />
-          <line
-            x1="300"
-            y1="14"
-            x2="300"
-            y2="64"
+
+          {/* Crosshair ticks */}
+          <motion.g
             stroke="#606E7E"
-            strokeOpacity="0.45"
             strokeWidth="1"
-          />
-          <line
-            x1="300"
-            y1="536"
-            x2="300"
-            y2="586"
-            stroke="#606E7E"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
-          <line
-            x1="14"
-            y1="300"
-            x2="64"
-            y2="300"
-            stroke="#606E7E"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
-          <line
-            x1="536"
-            y1="300"
-            x2="586"
-            y2="300"
-            stroke="#606E7E"
-            strokeOpacity="0.45"
-            strokeWidth="1"
-          />
+            animate={
+              reduceMotion
+                ? undefined
+                : { strokeOpacity: [0.3, 0.72, 0.3] }
+            }
+            transition={
+              reduceMotion
+                ? undefined
+                : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+            }
+          >
+            <line x1="300" y1="14" x2="300" y2="64" />
+            <line x1="300" y1="536" x2="300" y2="586" />
+            <line x1="14" y1="300" x2="64" y2="300" />
+            <line x1="536" y1="300" x2="586" y2="300" />
+          </motion.g>
         </motion.svg>
       </div>
     </div>

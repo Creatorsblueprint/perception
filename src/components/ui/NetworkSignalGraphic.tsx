@@ -1,26 +1,40 @@
-export function NetworkSignalGraphic({ className = "" }: { className?: string }) {
-  const nodes = [
-    { cx: 68, cy: 130 },
-    { cx: 145, cy: 70 },
-    { cx: 230, cy: 112 },
-    { cx: 315, cy: 56 },
-    { cx: 392, cy: 136 },
-    { cx: 184, cy: 186 },
-    { cx: 288, cy: 176 },
-  ];
+"use client";
 
-  const links = [
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [1, 5],
-    [2, 5],
-    [2, 6],
-    [3, 6],
-    [5, 6],
-    [4, 6],
-  ];
+import { motion, useReducedMotion } from "motion/react";
+
+const NODES = [
+  { cx: 68, cy: 130 },
+  { cx: 145, cy: 70 },
+  { cx: 230, cy: 112 }, // central hub (index 2)
+  { cx: 315, cy: 56 },
+  { cx: 392, cy: 136 },
+  { cx: 184, cy: 186 },
+  { cx: 288, cy: 176 },
+];
+
+const LINKS = [
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [1, 5],
+  [2, 5],
+  [2, 6],
+  [3, 6],
+  [5, 6],
+  [4, 6],
+];
+
+const PULSES = [
+  { from: NODES[2], to: NODES[1], duration: 4.2, delay: 0 },
+  { from: NODES[2], to: NODES[3], duration: 4.8, delay: 1.1 },
+  { from: NODES[2], to: NODES[6], duration: 4.4, delay: 2.0 },
+  { from: NODES[1], to: NODES[0], duration: 5.0, delay: 0.7 },
+  { from: NODES[6], to: NODES[4], duration: 4.6, delay: 2.6 },
+];
+
+export function NetworkSignalGraphic({ className = "" }: { className?: string }) {
+  const reduceMotion = useReducedMotion();
 
   return (
     <div
@@ -35,38 +49,145 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
           Illustrative Network Map
         </span>
       </div>
+
       <svg viewBox="0 0 460 230" fill="none" className="w-full h-auto">
-        <circle cx="230" cy="115" r="102" stroke="#2E3D4E" strokeWidth="1" strokeDasharray="3 6" />
+        {/* Outer rotating orbital ring */}
+        <motion.circle
+          cx="230"
+          cy="115"
+          r="102"
+          stroke="#2E3D4E"
+          strokeWidth="1"
+          strokeDasharray="3 6"
+          style={{ transformOrigin: "230px 115px" }}
+          animate={reduceMotion ? undefined : { rotate: 360 }}
+          transition={
+            reduceMotion
+              ? undefined
+              : { duration: 110, repeat: Infinity, ease: "linear" }
+          }
+        />
+
         <circle cx="230" cy="115" r="64" stroke="#193049" strokeWidth="1" />
-        {links.map(([a, b], i) => (
+
+        {/* Central hub expanding signal ripple */}
+        {!reduceMotion && (
+          <motion.circle
+            cx={NODES[2].cx}
+            cy={NODES[2].cy}
+            r="14"
+            stroke="#94A0B0"
+            strokeWidth="1"
+            style={{ transformOrigin: `${NODES[2].cx}px ${NODES[2].cy}px` }}
+            animate={{
+              scale: [1, 2.5],
+              opacity: [0.45, 0],
+            }}
+            transition={{
+              duration: 4.2,
+              repeat: Infinity,
+              ease: "easeOut",
+            }}
+          />
+        )}
+
+        {/* Static network edges */}
+        {LINKS.map(([a, b], i) => (
           <line
             key={i}
-            x1={nodes[a].cx}
-            y1={nodes[a].cy}
-            x2={nodes[b].cx}
-            y2={nodes[b].cy}
+            x1={NODES[a].cx}
+            y1={NODES[a].cy}
+            x2={NODES[b].cx}
+            y2={NODES[b].cy}
             stroke="#2E3D4E"
             strokeWidth="1"
           />
         ))}
-        {nodes.map((node, i) => (
-          <g key={i}>
-            <circle
-              cx={node.cx}
-              cy={node.cy}
-              r={i === 2 ? 6 : 4}
-              fill={i === 2 ? "#F0F2F6" : "#94A0B0"}
+
+        {/* Travelling signal pulses along edges */}
+        {!reduceMotion &&
+          PULSES.map((pulse, i) => (
+            <motion.circle
+              key={`pulse-${i}`}
+              r="2.2"
+              fill="#F0F2F6"
+              initial={{
+                cx: pulse.from.cx,
+                cy: pulse.from.cy,
+                opacity: 0,
+              }}
+              animate={{
+                cx: [pulse.from.cx, pulse.to.cx],
+                cy: [pulse.from.cy, pulse.to.cy],
+                opacity: [0, 0.9, 0.9, 0],
+              }}
+              transition={{
+                duration: pulse.duration,
+                delay: pulse.delay,
+                repeat: Infinity,
+                repeatDelay: 1.4,
+                ease: "easeInOut",
+              }}
             />
-            <circle
-              cx={node.cx}
-              cy={node.cy}
-              r={i === 2 ? 14 : 9}
-              stroke="#94A0B0"
-              strokeOpacity="0.3"
-              strokeWidth="1"
-            />
-          </g>
-        ))}
+          ))}
+
+        {/* Nodes with subtle staggered pulse */}
+        {NODES.map((node, i) => {
+          const isHub = i === 2;
+          return (
+            <g key={i}>
+              <motion.circle
+                cx={node.cx}
+                cy={node.cy}
+                r={isHub ? 6 : 4}
+                fill={isHub ? "#F0F2F6" : "#94A0B0"}
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        opacity: isHub ? [0.85, 1, 0.85] : [0.55, 1, 0.55],
+                      }
+                }
+                transition={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        duration: 3.6,
+                        delay: i * 0.45,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
+              />
+              <motion.circle
+                cx={node.cx}
+                cy={node.cy}
+                r={isHub ? 14 : 9}
+                stroke="#94A0B0"
+                strokeWidth="1"
+                style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        scale: [1, 1.22, 1],
+                        strokeOpacity: [0.22, 0.5, 0.22],
+                      }
+                }
+                transition={
+                  reduceMotion
+                    ? undefined
+                    : {
+                        duration: 4.5,
+                        delay: i * 0.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
+              />
+            </g>
+          );
+        })}
       </svg>
     </div>
   );

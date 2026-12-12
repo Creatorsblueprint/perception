@@ -5,7 +5,7 @@ import { HOME_CONTENT } from "@/src/content/home";
 import { ECOSYSTEM_DIMENSIONS } from "@/src/content/services";
 import { AUDIENCES } from "@/src/content/audiences";
 import { FRAMEWORK_STEPS } from "@/src/content/framework";
-import { TESTIMONIALS, CASE_STUDIES } from "@/src/content/social-proof";
+import { TESTIMONIALS, CLIENTS, CASE_STUDIES } from "@/src/content/social-proof";
 import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Button } from "@/src/components/ui/Button";
@@ -15,6 +15,7 @@ import { ApertureGraphic } from "@/src/components/ui/ApertureGraphic";
 import { CountUp } from "@/src/components/ui/CountUp";
 import { NetworkSignalGraphic } from "@/src/components/ui/NetworkSignalGraphic";
 import { ServiceIndex } from "@/src/components/sections/ServiceIndex";
+import { ClientsSection } from "@/src/components/sections/ClientsSection";
 import { TestimonialsSection } from "@/src/components/sections/TestimonialsSection";
 import { CaseStudiesSection } from "@/src/components/sections/CaseStudiesSection";
 import { CTABanner } from "@/src/components/sections/CTABanner";
@@ -356,7 +357,8 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Optional social proof sections — render only once client supplies verified items */}
+      {/* Our Clients (Public Figures) & Private Client Testimonials */}
+      <ClientsSection items={CLIENTS} />
       <TestimonialsSection items={TESTIMONIALS} />
       <CaseStudiesSection items={CASE_STUDIES} />
 
