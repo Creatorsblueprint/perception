@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE } from "@/src/content/site";
@@ -12,9 +13,10 @@ import { Button } from "@/src/components/ui/Button";
 import { Reveal } from "@/src/components/ui/Reveal";
 import { ApertureGraphic } from "@/src/components/ui/ApertureGraphic";
 import { EditorialTypewriter } from "@/src/components/ui/EditorialTypewriter";
+import { EditorialAccordion } from "@/src/components/ui/EditorialAccordion";
+import { MobileDisclosure } from "@/src/components/ui/MobileDisclosure";
 import { CountUp } from "@/src/components/ui/CountUp";
 import { NetworkSignalGraphic } from "@/src/components/ui/NetworkSignalGraphic";
-import { ServiceIndex } from "@/src/components/sections/ServiceIndex";
 import { ClientsSection } from "@/src/components/sections/ClientsSection";
 import { TestimonialsSection } from "@/src/components/sections/TestimonialsSection";
 import { CaseStudiesSection } from "@/src/components/sections/CaseStudiesSection";
@@ -92,7 +94,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 03 — WHO WE ARE (Warm Alabaster Light Section #1) */}
+      {/* 03 — WHO WE ARE (Warm Alabaster Light Section #1 + Architectural Photography) */}
       <section className="bg-alabaster text-ink-muted border-t border-sand py-24 sm:py-32 lg:py-40">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -110,6 +112,21 @@ export default function HomePage() {
                     About Perception
                   </Button>
                 </div>
+
+                <figure className="mt-10 border border-sand overflow-hidden">
+                  <div className="relative aspect-[4/5] bg-navy">
+                    <Image
+                      src="/images/dubai-architecture-editorial.jpg"
+                      alt="Contemporary Dubai limestone and glass tower at twilight"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="px-4 py-2.5 bg-stone/70 border-t border-sand font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">
+                    Dubai · Strategic Advisory Practice
+                  </figcaption>
+                </figure>
               </Reveal>
             </div>
 
@@ -122,26 +139,31 @@ export default function HomePage() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.18}>
+              <Reveal delay={0.14}>
                 <div className="pt-4 border-t border-sand">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-4">
                     Core Mandate
                   </p>
-                  <ul className="divide-y divide-sand border-b border-sand">
-                    {whoWeAre.commitments.map((item, idx) => (
-                      <li
-                        key={item}
-                        className="py-4 flex items-baseline gap-5"
-                      >
-                        <span className="font-mono text-xs text-ink-subtle">
-                          0{idx + 1}
-                        </span>
-                        <span className="font-serif text-2xl text-ink">
-                          {item}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  <MobileDisclosure
+                    tone="light"
+                    label={`View Core Mandate (${whoWeAre.commitments.length})`}
+                  >
+                    <ul className="divide-y divide-sand border-b border-sand">
+                      {whoWeAre.commitments.map((item, idx) => (
+                        <li
+                          key={item}
+                          className="py-4 flex items-baseline gap-5"
+                        >
+                          <span className="font-mono text-xs text-ink-subtle">
+                            0{idx + 1}
+                          </span>
+                          <span className="font-serif text-2xl text-ink">
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </MobileDisclosure>
                 </div>
               </Reveal>
             </div>
@@ -149,7 +171,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 04 — THE PERCEPTION ECOSYSTEM */}
+      {/* 04 — THE PERCEPTION ECOSYSTEM (Interactive Progressive Disclosure) */}
       <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
@@ -164,12 +186,17 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <ServiceIndex
-            rows={ECOSYSTEM_DIMENSIONS.map((dim) => ({
+          <EditorialAccordion
+            tone="dark"
+            idPrefix="ecosystem"
+            defaultOpenId={ECOSYSTEM_DIMENSIONS[0].index}
+            items={ECOSYSTEM_DIMENSIONS.map((dim) => ({
+              id: dim.index,
               index: dim.index,
               title: dim.name,
               description: dim.description,
               href: `/services/${dim.serviceSlug}/`,
+              ctaLabel: "Explore Practice",
             }))}
           />
         </Container>
@@ -178,17 +205,36 @@ export default function HomePage() {
       {/* 05 — THE PERCEPTION ADVANTAGE */}
       <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
-          <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
-            <div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end mb-14">
+            <Reveal className="lg:col-span-6">
               <Eyebrow className="mb-4">{advantage.eyebrow}</Eyebrow>
               <h2 className="text-section text-ice">{advantage.headline}</h2>
-            </div>
-            <Button href="/services/" variant="ghost">
-              Explore All Services
-            </Button>
-          </Reveal>
+              <div className="mt-6">
+                <Button href="/services/" variant="ghost">
+                  Explore All Services
+                </Button>
+              </div>
+            </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-charcoal">
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <div className="relative aspect-[16/10] border border-charcoal overflow-hidden bg-midnight">
+                <Image
+                  src="/images/strategy-intelligence-desk.jpg"
+                  alt="Minimalist executive strategy desk overlooking the skyline at twilight"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-transparent"
+                />
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Desktop 2x3 architectural grid */}
+          <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 border-t border-l border-charcoal">
             {advantage.pillars.map((pillar) => (
               <div
                 key={pillar.index}
@@ -205,6 +251,21 @@ export default function HomePage() {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Mobile progressive accordion */}
+          <div className="md:hidden">
+            <EditorialAccordion
+              tone="dark"
+              idPrefix="advantage-mobile"
+              defaultOpenId="01"
+              items={advantage.pillars.map((pillar) => ({
+                id: pillar.index,
+                index: pillar.index,
+                title: pillar.title,
+                description: pillar.description,
+              }))}
+            />
           </div>
         </Container>
       </section>
@@ -260,7 +321,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 07 — WHO WE CAN SUPPORT (Warm Alabaster Light Section #2) */}
+      {/* 07 — WHO WE CAN SUPPORT (Warm Alabaster Light Section #2 + Interactive Accordion) */}
       <section className="bg-alabaster text-ink-muted border-t border-sand py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
@@ -277,31 +338,20 @@ export default function HomePage() {
             </Button>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-b border-sand">
-            {AUDIENCES.map((audience) => (
-              <Link
-                key={audience.id}
-                href={`/who-we-support/#${audience.id}`}
-                className="group border-t border-sand hover:border-ink/60 py-6 flex items-baseline justify-between gap-6 transition-colors"
-              >
-                <div>
-                  <span className="font-mono text-[11px] text-ink-subtle tracking-[0.14em] block mb-1.5">
-                    {audience.index}
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-[26px] text-ink group-hover:text-ink-subtle transition-colors">
-                    {audience.title}
-                  </h3>
-                  <p className="text-sm text-ink-muted mt-1.5">
-                    {audience.summary}
-                  </p>
-                </div>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="w-4 h-4 shrink-0 text-ink-subtle opacity-70 group-hover:opacity-100 group-hover:text-ink group-hover:translate-x-1 transition-all"
-                />
-              </Link>
-            ))}
-          </div>
+          <EditorialAccordion
+            tone="light"
+            columns={2}
+            idPrefix="audiences"
+            defaultOpenId={AUDIENCES[0].id}
+            items={AUDIENCES.map((audience) => ({
+              id: audience.id,
+              index: audience.index,
+              title: audience.title,
+              description: audience.summary,
+              href: `/who-we-support/#${audience.id}`,
+              ctaLabel: "View Profile & Practices",
+            }))}
+          />
 
           <p className="mt-10 font-serif italic text-2xl text-ink-subtle">
             {whoWeSupport.closing}
@@ -322,7 +372,8 @@ export default function HomePage() {
             </Button>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
+          {/* Desktop 4-column grid */}
+          <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
             {FRAMEWORK_STEPS.map((step) => (
               <div
                 key={step.number}
@@ -350,6 +401,24 @@ export default function HomePage() {
             </Link>
           </div>
 
+          {/* Mobile accordion */}
+          <div className="md:hidden">
+            <EditorialAccordion
+              tone="dark"
+              idPrefix="framework-mobile"
+              defaultOpenId="01"
+              items={FRAMEWORK_STEPS.map((step) => ({
+                id: step.number,
+                index: step.number,
+                title:
+                  step.phase.charAt(0) + step.phase.slice(1).toLowerCase(),
+                description: step.description,
+                href: "/process/",
+                ctaLabel: "View Full Framework",
+              }))}
+            />
+          </div>
+
           <p className="mt-10 font-serif italic text-2xl text-silver">
             {framework.closing}
           </p>
@@ -365,45 +434,71 @@ export default function HomePage() {
       <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal>
-            <div className="border border-charcoal bg-midnight/85 p-8 sm:p-12 lg:p-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div className="lg:col-span-5">
-                  <Eyebrow className="mb-4">{privateClient.eyebrow}</Eyebrow>
-                  <h2 className="text-section text-ice">
-                    {privateClient.headline}
-                  </h2>
-                  <p className="mt-6 text-base text-platinum leading-relaxed">
-                    {privateClient.intro}
-                  </p>
-                  <div className="mt-8 space-y-2 border-t border-charcoal pt-6">
-                    {privateClient.pledges.map((pledge) => (
-                      <p key={pledge} className="font-serif text-2xl text-ice">
-                        {pledge}
-                      </p>
-                    ))}
-                  </div>
-                </div>
+            <div className="border border-charcoal bg-midnight/85 overflow-hidden">
+              <div className="relative h-52 sm:h-68 lg:h-80 border-b border-charcoal overflow-hidden">
+                <Image
+                  src="/images/private-advisory-lounge.jpg"
+                  alt="Private executive consultation lounge overlooking the Dubai skyline at twilight"
+                  fill
+                  sizes="(max-width: 1360px) 100vw, 1360px"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/35 to-transparent"
+                />
+                <p className="absolute bottom-5 left-6 sm:left-12 font-mono text-[10px] uppercase tracking-[0.14em] text-silver">
+                  Private Consultation Suite · Dubai
+                </p>
+              </div>
 
-                <div className="lg:col-span-7">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 border-b border-charcoal pb-8">
-                    {privateClient.highlights.map((item, idx) => (
-                      <div key={item} className="flex items-baseline gap-3.5">
-                        <span className="font-mono text-xs text-silver">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-base text-platinum">{item}</span>
+              <div className="p-8 sm:p-12 lg:p-16">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                  <div className="lg:col-span-5">
+                    <Eyebrow className="mb-4">{privateClient.eyebrow}</Eyebrow>
+                    <h2 className="text-section text-ice">
+                      {privateClient.headline}
+                    </h2>
+                    <p className="mt-6 text-base text-platinum leading-relaxed">
+                      {privateClient.intro}
+                    </p>
+                    <div className="mt-8 space-y-2 border-t border-charcoal pt-6">
+                      {privateClient.pledges.map((pledge) => (
+                        <p key={pledge} className="font-serif text-2xl text-ice">
+                          {pledge}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <MobileDisclosure
+                      tone="dark"
+                      label={`View Private Client Standards (${privateClient.highlights.length})`}
+                    >
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 border-b border-charcoal pb-8">
+                        {privateClient.highlights.map((item, idx) => (
+                          <div key={item} className="flex items-baseline gap-3.5">
+                            <span className="font-mono text-xs text-silver">
+                              0{idx + 1}
+                            </span>
+                            <span className="text-base text-platinum">
+                              {item}
+                            </span>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </MobileDisclosure>
 
-                  <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <EditorialTypewriter
-                      lines={[privateClient.closing]}
-                      highlightLastWord={false}
-                      lineClassName="font-serif italic text-xl text-silver"
-                      charDelayMs={22}
-                    />
-                    <Button href="/contact/">{SITE.ctaLabel}</Button>
+                    <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <EditorialTypewriter
+                        lines={[privateClient.closing]}
+                        highlightLastWord={false}
+                        lineClassName="font-serif italic text-xl text-silver"
+                        charDelayMs={22}
+                      />
+                      <Button href="/contact/">{SITE.ctaLabel}</Button>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildPageMetadata } from "@/src/lib/metadata";
 import { SERVICES, ECOSYSTEM_DIMENSIONS } from "@/src/content/services";
 import { Container } from "@/src/components/layout/Container";
@@ -35,6 +36,42 @@ export default function ServicesOverviewPage() {
             restore, and elevate public standing—individually or as an integrated
             private mandate.
           </p>
+        </Container>
+      </section>
+
+      <section className="bg-navy/60 py-14 sm:py-16 border-b border-charcoal">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <figure className="border border-charcoal bg-midnight overflow-hidden">
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src="/images/editorial-media-studio.jpg"
+                  alt="Private executive media and interview studio"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-5 py-3 border-t border-charcoal font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+                Media &amp; Executive Positioning
+              </figcaption>
+            </figure>
+
+            <figure className="border border-charcoal bg-midnight overflow-hidden">
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src="/images/private-advisory-lounge.jpg"
+                  alt="Private executive consultation suite in Dubai"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="px-5 py-3 border-t border-charcoal font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+                Confidential Private Advisory
+              </figcaption>
+            </figure>
+          </div>
         </Container>
       </section>
 

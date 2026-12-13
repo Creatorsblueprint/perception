@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildPageMetadata } from "@/src/lib/metadata";
 import { FRAMEWORK_STEPS } from "@/src/content/framework";
 import { HOME_CONTENT } from "@/src/content/home";
@@ -53,6 +54,15 @@ export default function ProcessPage() {
                 protection, restoration, amplification, elevation, and
                 continuous monitoring.
               </p>
+              <div className="mt-8 relative aspect-[16/10] border border-sand overflow-hidden bg-navy">
+                <Image
+                  src="/images/strategy-intelligence-desk.jpg"
+                  alt="Executive strategy table overlooking twilight skyline"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-8 relative pl-8 sm:pl-12 border-l border-sand space-y-12">

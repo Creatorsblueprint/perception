@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { buildPageMetadata } from "@/src/lib/metadata";
 import { ABOUT_CONTENT } from "@/src/content/about";
 import { SITE } from "@/src/content/site";
@@ -60,6 +61,15 @@ export default function AboutPage() {
               <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
                 {SITE.regionLine}
               </p>
+              <div className="mt-8 relative aspect-[4/5] border border-sand overflow-hidden bg-navy">
+                <Image
+                  src="/images/dubai-architecture-editorial.jpg"
+                  alt="Dubai architectural skyline at twilight"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             <div className="lg:col-span-8 space-y-6 text-lg text-ink-muted leading-relaxed">

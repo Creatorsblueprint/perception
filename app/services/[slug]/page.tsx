@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, AlertTriangle } from "lucide-react";
@@ -149,6 +150,16 @@ export default async function ServiceDetailPage({
       {service.slug === "media-communications" && (
         <section className="bg-navy py-16 sm:py-20 border-b border-charcoal">
           <Container>
+            <div className="relative aspect-[16/9] max-h-[420px] w-full border border-charcoal overflow-hidden bg-midnight mb-12">
+              <Image
+                src="/images/editorial-media-studio.jpg"
+                alt="Executive interview and editorial broadcast studio"
+                fill
+                sizes="(max-width: 1360px) 100vw, 1360px"
+                className="object-cover"
+              />
+            </div>
+
             <Eyebrow className="mb-4">Regional Editorial Focus</Eyebrow>
             <h2 className="font-serif text-3xl text-ice mb-8">
               Potential Regional Media Opportunities
@@ -166,6 +177,39 @@ export default async function ServiceDetailPage({
             <p className="mt-5 text-xs text-silver">
               {SITE.disclaimers.publications}
             </p>
+          </Container>
+        </section>
+      )}
+
+      {service.slug === "private-advisory" && (
+        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+          <Container>
+            <div className="relative aspect-[16/9] max-h-[440px] w-full border border-charcoal overflow-hidden bg-midnight">
+              <Image
+                src="/images/private-advisory-lounge.jpg"
+                alt="Private client consultation lounge in Dubai"
+                fill
+                sizes="(max-width: 1360px) 100vw, 1360px"
+                className="object-cover"
+              />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {(service.slug === "crisis-management" ||
+        service.slug === "protection-restoration") && (
+        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+          <Container>
+            <div className="relative aspect-[16/9] max-h-[420px] w-full border border-charcoal overflow-hidden bg-midnight">
+              <Image
+                src="/images/strategy-intelligence-desk.jpg"
+                alt="Strategic advisory desk overlooking twilight skyline"
+                fill
+                sizes="(max-width: 1360px) 100vw, 1360px"
+                className="object-cover"
+              />
+            </div>
           </Container>
         </section>
       )}
