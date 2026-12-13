@@ -90,19 +90,21 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 03 — WHO WE ARE */}
-      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      {/* 03 — WHO WE ARE (Warm Alabaster Light Section #1) */}
+      <section className="bg-alabaster text-ink-muted border-t border-sand py-24 sm:py-32 lg:py-40">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">
               <Reveal>
-                <Eyebrow className="mb-5">{whoWeAre.eyebrow}</Eyebrow>
-                <h2 className="text-section text-ice">{whoWeAre.headline}</h2>
-                <p className="mt-6 font-serif italic text-2xl text-silver">
+                <Eyebrow tone="light" className="mb-5">
+                  {whoWeAre.eyebrow}
+                </Eyebrow>
+                <h2 className="text-section text-ink">{whoWeAre.headline}</h2>
+                <p className="mt-6 font-serif italic text-2xl text-ink-subtle">
                   {whoWeAre.closing}
                 </p>
                 <div className="mt-8">
-                  <Button href="/about/" variant="ghost">
+                  <Button href="/about/" variant="ghost" tone="light">
                     About Perception
                   </Button>
                 </div>
@@ -111,7 +113,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 space-y-8">
               <Reveal delay={0.1}>
-                <div className="space-y-5 text-base sm:text-lg text-platinum leading-relaxed">
+                <div className="space-y-5 text-base sm:text-lg text-ink-muted leading-relaxed">
                   {whoWeAre.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -119,20 +121,20 @@ export default function HomePage() {
               </Reveal>
 
               <Reveal delay={0.18}>
-                <div className="pt-4 border-t border-charcoal">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-6">
+                <div className="pt-4 border-t border-sand">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mb-6">
                     Core Mandate
                   </p>
-                  <ul className="divide-y divide-charcoal border-b border-charcoal">
+                  <ul className="divide-y divide-sand border-b border-sand">
                     {whoWeAre.commitments.map((item, idx) => (
                       <li
                         key={item}
                         className="py-4 flex items-baseline gap-5"
                       >
-                        <span className="font-mono text-xs text-silver">
+                        <span className="font-mono text-xs text-ink-subtle">
                           0{idx + 1}
                         </span>
-                        <span className="font-serif text-2xl text-ice">
+                        <span className="font-serif text-2xl text-ink">
                           {item}
                         </span>
                       </li>
@@ -146,7 +148,7 @@ export default function HomePage() {
       </section>
 
       {/* 04 — THE PERCEPTION ECOSYSTEM */}
-      <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
             <div>
@@ -172,7 +174,7 @@ export default function HomePage() {
       </section>
 
       {/* 05 — THE PERCEPTION ADVANTAGE */}
-      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
             <div>
@@ -188,7 +190,7 @@ export default function HomePage() {
             {advantage.pillars.map((pillar) => (
               <div
                 key={pillar.index}
-                className="border-r border-b border-charcoal p-8 sm:p-10 bg-midnight hover:bg-navy/60 transition-colors duration-300"
+                className="border-r border-b border-charcoal p-8 sm:p-10 bg-navy hover:bg-slate/40 transition-colors duration-300"
               >
                 <span className="font-mono text-xs text-silver tracking-[0.14em]">
                   {pillar.index}
@@ -206,7 +208,7 @@ export default function HomePage() {
       </section>
 
       {/* 06 — THE POWER OF OUR NETWORK */}
-      <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-7">
@@ -256,48 +258,50 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 07 — WHO WE CAN SUPPORT */}
-      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      {/* 07 — WHO WE CAN SUPPORT (Warm Alabaster Light Section #2) */}
+      <section className="bg-alabaster text-ink-muted border-t border-sand py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
             <div>
-              <Eyebrow className="mb-4">{whoWeSupport.eyebrow}</Eyebrow>
-              <h2 className="text-section text-ice max-w-3xl">
+              <Eyebrow tone="light" className="mb-4">
+                {whoWeSupport.eyebrow}
+              </Eyebrow>
+              <h2 className="text-section text-ink max-w-3xl">
                 {whoWeSupport.headline}
               </h2>
             </div>
-            <Button href="/who-we-support/" variant="ghost">
+            <Button href="/who-we-support/" variant="ghost" tone="light">
               Who We Support
             </Button>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-b border-charcoal">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-b border-sand">
             {AUDIENCES.map((audience) => (
               <Link
                 key={audience.id}
                 href={`/who-we-support/#${audience.id}`}
-                className="group border-t border-charcoal hover:border-silver/70 py-6 flex items-baseline justify-between gap-6 transition-colors"
+                className="group border-t border-sand hover:border-ink/60 py-6 flex items-baseline justify-between gap-6 transition-colors"
               >
                 <div>
-                  <span className="font-mono text-[11px] text-silver tracking-[0.14em] block mb-1.5">
+                  <span className="font-mono text-[11px] text-ink-subtle tracking-[0.14em] block mb-1.5">
                     {audience.index}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-[26px] text-ice group-hover:text-silver transition-colors">
+                  <h3 className="font-serif text-2xl sm:text-[26px] text-ink group-hover:text-ink-subtle transition-colors">
                     {audience.title}
                   </h3>
-                  <p className="text-sm text-platinum/85 mt-1.5">
+                  <p className="text-sm text-ink-muted mt-1.5">
                     {audience.summary}
                   </p>
                 </div>
                 <ArrowRight
                   aria-hidden="true"
-                  className="w-4 h-4 shrink-0 text-silver opacity-60 group-hover:opacity-100 group-hover:text-ice group-hover:translate-x-1 transition-all"
+                  className="w-4 h-4 shrink-0 text-ink-subtle opacity-70 group-hover:opacity-100 group-hover:text-ink group-hover:translate-x-1 transition-all"
                 />
               </Link>
             ))}
           </div>
 
-          <p className="mt-10 font-serif italic text-2xl text-silver">
+          <p className="mt-10 font-serif italic text-2xl text-ink-subtle">
             {whoWeSupport.closing}
           </p>
         </Container>
@@ -352,14 +356,14 @@ export default function HomePage() {
 
       {/* Our Clients (Public Figures) & Private Client Testimonials */}
       <ClientsSection items={CLIENTS} />
-      <TestimonialsSection items={TESTIMONIALS} />
+      <TestimonialsSection items={TESTIMONIALS} surface="light" />
       <CaseStudiesSection items={CASE_STUDIES} />
 
       {/* 09 — THE PRIVATE CLIENT EXPERIENCE */}
-      <section className="bg-midnight border-t border-charcoal py-24 sm:py-32 lg:py-40">
+      <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
           <Reveal>
-            <div className="border border-charcoal bg-navy/70 p-8 sm:p-12 lg:p-16">
+            <div className="border border-charcoal bg-midnight/85 p-8 sm:p-12 lg:p-16">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className="lg:col-span-5">
                   <Eyebrow className="mb-4">{privateClient.eyebrow}</Eyebrow>

@@ -206,27 +206,29 @@ export default async function ServiceDetailPage({
         </Container>
       </section>
 
-      {/* Deliverables */}
-      <section className="bg-midnight py-20 sm:py-28 border-b border-charcoal">
+      {/* Deliverables (Warm Alabaster Editorial Band) */}
+      <section className="bg-alabaster text-ink-muted py-20 sm:py-28 border-b border-sand">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <Eyebrow className="mb-4">Scope of Execution</Eyebrow>
-              <h2 className="text-section text-ice">What We Deliver</h2>
-              <p className="mt-4 text-sm text-platinum leading-relaxed">
+              <Eyebrow tone="light" className="mb-4">
+                Scope of Execution
+              </Eyebrow>
+              <h2 className="text-section text-ink">What We Deliver</h2>
+              <p className="mt-4 text-sm text-ink-muted leading-relaxed">
                 Every mandate is tailored around your exact objectives, legal
                 framework, and privacy requirements.
               </p>
             </div>
 
             <div className="lg:col-span-8">
-              <ul className="divide-y divide-charcoal border-t border-b border-charcoal">
+              <ul className="divide-y divide-sand border-t border-b border-sand">
                 {service.deliverables.map((item, idx) => (
                   <li key={item} className="py-5 flex items-baseline gap-5">
-                    <span className="font-mono text-xs text-silver">
+                    <span className="font-mono text-xs text-ink-subtle">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-serif text-2xl sm:text-[26px] text-ice">
+                    <span className="font-serif text-2xl sm:text-[26px] text-ink">
                       {item}
                     </span>
                   </li>

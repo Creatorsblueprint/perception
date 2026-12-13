@@ -38,9 +38,9 @@ export default function WhoWeSupportPage() {
         </Container>
       </section>
 
-      <section className="bg-navy py-20 sm:py-28">
+      <section className="bg-alabaster text-ink-muted py-20 sm:py-28">
         <Container>
-          <div className="divide-y divide-charcoal border-t border-b border-charcoal">
+          <div className="divide-y divide-sand border-t border-b border-sand">
             {AUDIENCES.map((audience) => (
               <article
                 key={audience.id}
@@ -50,13 +50,13 @@ export default function WhoWeSupportPage() {
                 <Reveal>
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                     <div className="lg:col-span-5">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-silver">
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
                         {audience.index}
                       </span>
-                      <h2 className="font-serif text-3xl sm:text-4xl text-ice mt-3">
+                      <h2 className="font-serif text-3xl sm:text-4xl text-ink mt-3">
                         {audience.title}
                       </h2>
-                      <p className="mt-4 text-base sm:text-lg text-platinum leading-relaxed">
+                      <p className="mt-4 text-base sm:text-lg text-ink-muted leading-relaxed">
                         {audience.summary}
                       </p>
                     </div>
@@ -66,9 +66,9 @@ export default function WhoWeSupportPage() {
                         {audience.focusAreas.map((focus) => (
                           <li
                             key={focus}
-                            className="flex items-baseline gap-3.5 text-base text-platinum/95"
+                            className="flex items-baseline gap-3.5 text-base text-ink-muted"
                           >
-                            <span className="text-silver font-mono text-xs">
+                            <span className="text-ink-subtle font-mono text-xs">
                               —
                             </span>
                             <span>{focus}</span>
@@ -76,8 +76,8 @@ export default function WhoWeSupportPage() {
                         ))}
                       </ul>
 
-                      <div className="pt-4 border-t border-charcoal/80 flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver mr-2">
+                      <div className="pt-4 border-t border-sand flex flex-wrap items-center gap-3">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-subtle mr-2">
                           Typical Practices:
                         </span>
                         {audience.recommendedServices.map((slug) => {
@@ -87,7 +87,7 @@ export default function WhoWeSupportPage() {
                             <Link
                               key={slug}
                               href={`/services/${slug}/`}
-                              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ice border border-charcoal px-3 py-1.5 hover:border-silver transition-colors"
+                              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink border border-sand px-3 py-1.5 hover:border-ink hover:bg-stone/70 transition-colors"
                             >
                               <span>{service.title}</span>
                               <ArrowRight

@@ -46,21 +46,23 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Sticky Narrative */}
-      <section className="bg-navy py-24 sm:py-32 border-b border-charcoal">
+      {/* Sticky Narrative (Warm Alabaster Editorial Band) */}
+      <section className="bg-alabaster text-ink-muted py-24 sm:py-32 border-b border-sand">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <Eyebrow className="mb-4">Practice Overview</Eyebrow>
-              <h2 className="text-section text-ice">
+              <Eyebrow tone="light" className="mb-4">
+                Practice Overview
+              </Eyebrow>
+              <h2 className="text-section text-ink">
                 Built for names that carry weight.
               </h2>
-              <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-silver">
+              <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
                 {SITE.regionLine}
               </p>
             </div>
 
-            <div className="lg:col-span-8 space-y-6 text-lg text-platinum leading-relaxed">
+            <div className="lg:col-span-8 space-y-6 text-lg text-ink-muted leading-relaxed">
               {narrative.map((para) => (
                 <p key={para}>{para}</p>
               ))}
