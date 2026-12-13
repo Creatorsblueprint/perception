@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const NODES = [
   { cx: 68, cy: 130 },
@@ -34,10 +35,14 @@ const PULSES = [
 ];
 
 export function NetworkSignalGraphic({ className = "" }: { className?: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { amount: 0.05 });
   const reduceMotion = useReducedMotion();
+  const shouldAnimate = !reduceMotion && inView;
 
   return (
     <div
+      ref={containerRef}
       className={`border border-charcoal bg-midnight/60 p-6 ${className}`}
       aria-hidden="true"
     >
@@ -60,18 +65,18 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
           strokeWidth="1"
           strokeDasharray="3 6"
           style={{ transformOrigin: "230px 115px" }}
-          animate={reduceMotion ? undefined : { rotate: 360 }}
+          animate={shouldAnimate ? { rotate: 360 } : undefined}
           transition={
-            reduceMotion
-              ? undefined
-              : { duration: 110, repeat: Infinity, ease: "linear" }
+            shouldAnimate
+              ? { duration: 110, repeat: Infinity, ease: "linear" }
+              : undefined
           }
         />
 
         <circle cx="230" cy="115" r="64" stroke="#193049" strokeWidth="1" />
 
         {/* Central hub expanding signal ripple */}
-        {!reduceMotion && (
+        {shouldAnimate && (
           <motion.circle
             cx={NODES[2].cx}
             cy={NODES[2].cy}
@@ -104,21 +109,23 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
           />
         ))}
 
-        {/* Travelling signal pulses along edges */}
-        {!reduceMotion &&
+        {/* GPU-composited travelling signal pulses */}
+        {shouldAnimate &&
           PULSES.map((pulse, i) => (
             <motion.circle
               key={`pulse-${i}`}
+              cx={0}
+              cy={0}
               r="2.2"
               fill="#F0F2F6"
               initial={{
-                cx: pulse.from.cx,
-                cy: pulse.from.cy,
+                x: pulse.from.cx,
+                y: pulse.from.cy,
                 opacity: 0,
               }}
               animate={{
-                cx: [pulse.from.cx, pulse.to.cx],
-                cy: [pulse.from.cy, pulse.to.cy],
+                x: [pulse.from.cx, pulse.to.cx],
+                y: [pulse.from.cy, pulse.to.cy],
                 opacity: [0, 0.9, 0.9, 0],
               }}
               transition={{
@@ -131,7 +138,7 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
             />
           ))}
 
-        {/* Nodes with subtle staggered pulse */}
+        {/* Nodes with subtle staggered GPU pulse */}
         {NODES.map((node, i) => {
           const isHub = i === 2;
           return (
@@ -142,21 +149,21 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
                 r={isHub ? 6 : 4}
                 fill={isHub ? "#F0F2F6" : "#94A0B0"}
                 animate={
-                  reduceMotion
-                    ? undefined
-                    : {
+                  shouldAnimate
+                    ? {
                         opacity: isHub ? [0.85, 1, 0.85] : [0.55, 1, 0.55],
                       }
+                    : undefined
                 }
                 transition={
-                  reduceMotion
-                    ? undefined
-                    : {
+                  shouldAnimate
+                    ? {
                         duration: 3.6,
                         delay: i * 0.45,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }
+                    : undefined
                 }
               />
               <motion.circle
@@ -167,22 +174,22 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
                 strokeWidth="1"
                 style={{ transformOrigin: `${node.cx}px ${node.cy}px` }}
                 animate={
-                  reduceMotion
-                    ? undefined
-                    : {
+                  shouldAnimate
+                    ? {
                         scale: [1, 1.22, 1],
-                        strokeOpacity: [0.22, 0.5, 0.22],
+                        opacity: [0.22, 0.5, 0.22],
                       }
+                    : undefined
                 }
                 transition={
-                  reduceMotion
-                    ? undefined
-                    : {
+                  shouldAnimate
+                    ? {
                         duration: 4.5,
                         delay: i * 0.5,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }
+                    : undefined
                 }
               />
             </g>

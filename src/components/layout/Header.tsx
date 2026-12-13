@@ -20,7 +20,8 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const next = window.scrollY > 24;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -61,6 +62,20 @@ export function Header() {
             <Link
               href="/"
               aria-label="Perception — Home"
+              onClick={(e) => {
+                setServicesOpen(false);
+                setMobileOpen(false);
+                if (pathname === "/") {
+                  e.preventDefault();
+                  const reduced = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                  ).matches;
+                  window.scrollTo({
+                    top: 0,
+                    behavior: reduced ? "auto" : "smooth",
+                  });
+                }
+              }}
               className="flex items-center shrink-0 focus-visible:outline-ice"
             >
               <Image

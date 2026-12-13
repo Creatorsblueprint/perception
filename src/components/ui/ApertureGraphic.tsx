@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 interface ApertureGraphicProps {
   className?: string;
@@ -11,44 +12,37 @@ export function ApertureGraphic({
   className = "",
   size = "hero",
 }: ApertureGraphicProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { amount: 0.05 });
   const reduceMotion = useReducedMotion();
+  const shouldAnimate = !reduceMotion && inView;
 
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
     >
       <div className="relative flex items-center justify-center w-full h-full">
         <motion.div
-          className={`absolute rounded-full aperture-glow ${
+          className={`absolute rounded-full aperture-glow will-change-transform ${
             size === "hero" ? "w-[680px] h-[680px]" : "w-[560px] h-[560px]"
           }`}
-          animate={
-            reduceMotion
-              ? undefined
-              : {
-                  opacity: [0.65, 1, 0.65],
-                  scale: [0.97, 1.04, 0.97],
-                }
-          }
+          animate={shouldAnimate ? { opacity: [0.65, 1, 0.65] } : undefined}
           transition={
-            reduceMotion
-              ? undefined
-              : {
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }
+            shouldAnimate
+              ? { duration: 12, repeat: Infinity, ease: "easeInOut" }
+              : undefined
           }
         />
 
         <motion.svg
           viewBox="0 0 600 600"
           fill="none"
-          className="w-full h-full max-w-[640px] max-h-[640px]"
-          initial={reduceMotion ? false : { opacity: 0.35, scale: 1.05 }}
+          className="w-full h-full max-w-[640px] max-h-[640px] will-change-transform"
+          initial={reduceMotion ? false : { opacity: 0.35, scale: 1.04 }}
           animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Outer calibration ring — slow perpetual clockwise drift */}
           <motion.circle
@@ -59,11 +53,11 @@ export function ApertureGraphic({
             strokeWidth="1"
             strokeDasharray="3 8"
             style={{ transformOrigin: "300px 300px" }}
-            animate={reduceMotion ? undefined : { rotate: 360 }}
+            animate={shouldAnimate ? { rotate: 360 } : undefined}
             transition={
-              reduceMotion
-                ? undefined
-                : { duration: 96, repeat: Infinity, ease: "linear" }
+              shouldAnimate
+                ? { duration: 96, repeat: Infinity, ease: "linear" }
+                : undefined
             }
           />
 
@@ -87,24 +81,24 @@ export function ApertureGraphic({
             strokeDasharray="180 60 40 40"
             style={{ transformOrigin: "300px 300px" }}
             animate={
-              reduceMotion
-                ? undefined
-                : {
+              shouldAnimate
+                ? {
                     rotate: -360,
                     scale: [1, 1.028, 0.985, 1],
                   }
+                : undefined
             }
             transition={
-              reduceMotion
-                ? undefined
-                : {
+              shouldAnimate
+                ? {
                     rotate: { duration: 68, repeat: Infinity, ease: "linear" },
                     scale: { duration: 14, repeat: Infinity, ease: "easeInOut" },
                   }
+                : undefined
             }
           />
 
-          {/* Inner precision ring — soft counter-phase focal pull */}
+          {/* Inner precision ring — GPU opacity & scale focal pull */}
           <motion.circle
             cx="300"
             cy="300"
@@ -113,17 +107,17 @@ export function ApertureGraphic({
             strokeWidth="1"
             style={{ transformOrigin: "300px 300px" }}
             animate={
-              reduceMotion
-                ? undefined
-                : {
+              shouldAnimate
+                ? {
                     scale: [1, 0.955, 1.02, 1],
-                    strokeOpacity: [0.3, 0.65, 0.3],
+                    opacity: [0.3, 0.65, 0.3],
                   }
+                : undefined
             }
             transition={
-              reduceMotion
-                ? undefined
-                : { duration: 10, repeat: Infinity, ease: "easeInOut" }
+              shouldAnimate
+                ? { duration: 10, repeat: Infinity, ease: "easeInOut" }
+                : undefined
             }
           />
 
@@ -136,17 +130,17 @@ export function ApertureGraphic({
             strokeWidth="1"
             style={{ transformOrigin: "300px 300px" }}
             animate={
-              reduceMotion
-                ? undefined
-                : {
+              shouldAnimate
+                ? {
                     scale: [1, 1.1, 1],
-                    strokeOpacity: [0.22, 0.56, 0.22],
+                    opacity: [0.22, 0.56, 0.22],
                   }
+                : undefined
             }
             transition={
-              reduceMotion
-                ? undefined
-                : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+              shouldAnimate
+                ? { duration: 7, repeat: Infinity, ease: "easeInOut" }
+                : undefined
             }
           />
 
@@ -154,15 +148,11 @@ export function ApertureGraphic({
           <motion.g
             stroke="#606E7E"
             strokeWidth="1"
-            animate={
-              reduceMotion
-                ? undefined
-                : { strokeOpacity: [0.3, 0.72, 0.3] }
-            }
+            animate={shouldAnimate ? { opacity: [0.3, 0.72, 0.3] } : undefined}
             transition={
-              reduceMotion
-                ? undefined
-                : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+              shouldAnimate
+                ? { duration: 7, repeat: Infinity, ease: "easeInOut" }
+                : undefined
             }
           >
             <line x1="300" y1="14" x2="300" y2="64" />

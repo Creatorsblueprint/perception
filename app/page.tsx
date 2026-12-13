@@ -9,9 +9,9 @@ import { TESTIMONIALS, CLIENTS, CASE_STUDIES } from "@/src/content/social-proof"
 import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Button } from "@/src/components/ui/Button";
-import { Divider } from "@/src/components/ui/Divider";
 import { Reveal } from "@/src/components/ui/Reveal";
 import { ApertureGraphic } from "@/src/components/ui/ApertureGraphic";
+import { EditorialTypewriter } from "@/src/components/ui/EditorialTypewriter";
 import { CountUp } from "@/src/components/ui/CountUp";
 import { NetworkSignalGraphic } from "@/src/components/ui/NetworkSignalGraphic";
 import { ServiceIndex } from "@/src/components/sections/ServiceIndex";
@@ -77,23 +77,16 @@ export default function HomePage() {
       {/* 02 — REPUTATION IS POWER */}
       <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
-          <Reveal className="max-w-4xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center">
             <Eyebrow className="mb-8">{statement.eyebrow}</Eyebrow>
-            <div className="space-y-3 sm:space-y-4">
-              {statement.lines.map((line) => (
-                <p
-                  key={line}
-                  className="font-serif text-3xl sm:text-5xl lg:text-6xl text-ice leading-[1.08]"
-                >
-                  {line}
-                </p>
-              ))}
-            </div>
-            <Divider className="max-w-xs mx-auto my-10" />
-            <p className="font-serif italic text-2xl sm:text-3xl text-silver">
-              {statement.closing}
-            </p>
-          </Reveal>
+            <EditorialTypewriter
+              lines={statement.lines}
+              closing={statement.closing}
+              highlightLastWord
+              charDelayMs={24}
+              linePauseMs={220}
+            />
+          </div>
         </Container>
       </section>
 
@@ -398,9 +391,12 @@ export default function HomePage() {
                   </div>
 
                   <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <p className="font-serif italic text-xl text-silver">
-                      {privateClient.closing}
-                    </p>
+                    <EditorialTypewriter
+                      lines={[privateClient.closing]}
+                      highlightLastWord={false}
+                      lineClassName="font-serif italic text-xl text-silver"
+                      charDelayMs={22}
+                    />
                     <Button href="/contact/">{SITE.ctaLabel}</Button>
                   </div>
                 </div>
