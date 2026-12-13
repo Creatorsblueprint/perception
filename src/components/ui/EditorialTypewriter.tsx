@@ -119,7 +119,7 @@ export function EditorialTypewriter({
                 <span className="relative inline-block w-0 align-baseline">
                   <span
                     aria-hidden="true"
-                    className="absolute left-0.5 -top-[0.76em] w-[2px] h-[0.8em] bg-silver animate-pulse"
+                    className="absolute left-0.5 -top-[0.76em] w-[2px] h-[0.8em] bg-champagne animate-pulse"
                   />
                 </span>
               )}
@@ -147,7 +147,7 @@ export function EditorialTypewriter({
                       <span className="relative inline-block w-0 align-baseline">
                         <span
                           aria-hidden="true"
-                          className="absolute left-0.5 -top-[0.76em] w-[2px] h-[0.8em] bg-silver animate-pulse"
+                          className="absolute left-0.5 -top-[0.76em] w-[2px] h-[0.8em] bg-champagne animate-pulse"
                         />
                       </span>
                     )}
@@ -161,7 +161,7 @@ export function EditorialTypewriter({
           <span className="relative inline-block w-0 align-baseline">
             <span
               aria-hidden="true"
-              className="absolute left-0 -top-[0.76em] w-[2px] h-[0.8em] bg-silver animate-pulse"
+              className="absolute left-0 -top-[0.76em] w-[2px] h-[0.8em] bg-champagne animate-pulse"
             />
           </span>
         )}

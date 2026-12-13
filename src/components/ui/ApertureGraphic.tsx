@@ -70,13 +70,13 @@ export function ApertureGraphic({
             strokeWidth="1"
           />
 
-          {/* Secondary focal arc — counter-clockwise sweep + subtle focus breathe */}
+          {/* Secondary focal arc — counter-clockwise sweep + subtle champagne focus breathe */}
           <motion.circle
             cx="300"
             cy="300"
             r="182"
-            stroke="#94A0B0"
-            strokeOpacity="0.32"
+            stroke="#C5A059"
+            strokeOpacity="0.34"
             strokeWidth="1"
             strokeDasharray="180 60 40 40"
             style={{ transformOrigin: "300px 300px" }}
@@ -121,19 +121,19 @@ export function ApertureGraphic({
             }
           />
 
-          {/* Core aperture ring — subtle focus lock */}
+          {/* Core aperture ring — subtle champagne focus lock */}
           <motion.circle
             cx="300"
             cy="300"
             r="56"
-            stroke="#94A0B0"
+            stroke="#C5A059"
             strokeWidth="1"
             style={{ transformOrigin: "300px 300px" }}
             animate={
               shouldAnimate
                 ? {
                     scale: [1, 1.1, 1],
-                    opacity: [0.22, 0.56, 0.22],
+                    opacity: [0.22, 0.52, 0.22],
                   }
                 : undefined
             }

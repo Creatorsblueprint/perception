@@ -81,12 +81,12 @@ export function NetworkSignalGraphic({ className = "" }: { className?: string })
             cx={NODES[2].cx}
             cy={NODES[2].cy}
             r="14"
-            stroke="#94A0B0"
+            stroke="#C5A059"
             strokeWidth="1"
             style={{ transformOrigin: `${NODES[2].cx}px ${NODES[2].cy}px` }}
             animate={{
               scale: [1, 2.5],
-              opacity: [0.45, 0],
+              opacity: [0.42, 0],
             }}
             transition={{
               duration: 4.2,

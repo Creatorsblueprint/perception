@@ -9,6 +9,8 @@
   --color-silver: #94A0B0;
   --color-platinum: #C5CCD6;
   --color-ice: #F0F2F6;
+  --color-champagne: #C5A059;
+  --color-champagne-light: #D4B475;
   --color-error: #C98A8A;
 
   --color-alabaster: #F5F2EB;
@@ -122,8 +124,9 @@
   .aperture-glow {
     background: radial-gradient(
       circle at center,
-      rgba(148, 160, 176, 0.08) 0%,
-      rgba(25, 48, 73, 0.14) 34%,
+      rgba(197, 160, 89, 0.05) 0%,
+      rgba(148, 160, 176, 0.06) 24%,
+      rgba(25, 48, 73, 0.14) 45%,
       rgba(4, 22, 40, 0) 70%
     );
   }

@@ -208,7 +208,7 @@ export function Header() {
 
             <div className="flex items-center gap-4">
               <div className="hidden lg:block">
-                <Button href="/contact/" className="!h-11 !px-5 !text-[11px]">
+                <Button href="/contact/" variant="outline-champagne">
                   {SITE.ctaLabel}
                 </Button>
               </div>

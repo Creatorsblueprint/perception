@@ -47,7 +47,9 @@ export default function HomePage() {
 
         <Container wide className="relative z-10">
           <div className="max-w-4xl">
-            <Eyebrow className="mb-6">{hero.eyebrow}</Eyebrow>
+            <Eyebrow className="mb-6 !text-champagne/85">
+              {hero.eyebrow}
+            </Eyebrow>
             <h1 className="text-hero text-ice">
               Own Your <em className="italic text-silver">Narrative.</em>
             </h1>
