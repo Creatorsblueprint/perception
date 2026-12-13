@@ -61,18 +61,18 @@ export default function AboutPage() {
               <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
                 {SITE.regionLine}
               </p>
-              <div className="mt-8 relative aspect-[4/5] border border-sand overflow-hidden bg-navy">
+            </div>
+
+            <div className="lg:col-span-8 space-y-8 text-lg text-ink-muted leading-relaxed">
+              <div className="relative aspect-[16/10] border border-sand overflow-hidden bg-navy">
                 <Image
                   src="/images/dubai-architecture-editorial.jpg"
                   alt="Dubai architectural skyline at twilight"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                  className="object-cover object-[50%_22%]"
                 />
               </div>
-            </div>
-
-            <div className="lg:col-span-8 space-y-6 text-lg text-ink-muted leading-relaxed">
               {narrative.map((para) => (
                 <p key={para}>{para}</p>
               ))}

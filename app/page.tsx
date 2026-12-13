@@ -112,15 +112,19 @@ export default function HomePage() {
                     About Perception
                   </Button>
                 </div>
+              </Reveal>
+            </div>
 
-                <figure className="mt-10 border border-sand overflow-hidden">
-                  <div className="relative aspect-[4/5] bg-navy">
+            <div className="lg:col-span-7 space-y-10">
+              <Reveal delay={0.08}>
+                <figure className="border border-sand overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-navy">
                     <Image
                       src="/images/dubai-architecture-editorial.jpg"
                       alt="Contemporary Dubai limestone and glass tower at twilight"
                       fill
-                      sizes="(max-width: 1024px) 100vw, 40vw"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover object-[50%_22%]"
                     />
                   </div>
                   <figcaption className="px-4 py-2.5 bg-stone/70 border-t border-sand font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">
@@ -128,10 +132,8 @@ export default function HomePage() {
                   </figcaption>
                 </figure>
               </Reveal>
-            </div>
 
-            <div className="lg:col-span-7 space-y-8">
-              <Reveal delay={0.1}>
+              <Reveal delay={0.12}>
                 <div className="space-y-5 text-base sm:text-lg text-ink-muted leading-relaxed">
                   {whoWeAre.body.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
@@ -205,33 +207,15 @@ export default function HomePage() {
       {/* 05 — THE PERCEPTION ADVANTAGE */}
       <section className="bg-navy border-t border-charcoal py-24 sm:py-32 lg:py-40">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end mb-14">
-            <Reveal className="lg:col-span-6">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14">
+            <div>
               <Eyebrow className="mb-4">{advantage.eyebrow}</Eyebrow>
               <h2 className="text-section text-ice">{advantage.headline}</h2>
-              <div className="mt-6">
-                <Button href="/services/" variant="ghost">
-                  Explore All Services
-                </Button>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="relative aspect-[16/10] border border-charcoal overflow-hidden bg-midnight">
-                <Image
-                  src="/images/strategy-intelligence-desk.jpg"
-                  alt="Minimalist executive strategy desk overlooking the skyline at twilight"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy/65 via-transparent to-transparent"
-                />
-              </div>
-            </Reveal>
-          </div>
+            </div>
+            <Button href="/services/" variant="ghost">
+              Explore All Services
+            </Button>
+          </Reveal>
 
           {/* Desktop 2x3 architectural grid */}
           <div className="hidden md:grid grid-cols-2 lg:grid-cols-3 border-t border-l border-charcoal">

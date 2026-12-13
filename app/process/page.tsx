@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { buildPageMetadata } from "@/src/lib/metadata";
 import { FRAMEWORK_STEPS } from "@/src/content/framework";
 import { HOME_CONTENT } from "@/src/content/home";
@@ -7,6 +6,7 @@ import { Container } from "@/src/components/layout/Container";
 import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Reveal } from "@/src/components/ui/Reveal";
+import { FrameworkFlowDiagram } from "@/src/components/ui/FrameworkFlowDiagram";
 import { ScenarioTabs } from "@/src/components/sections/ScenarioTabs";
 import { CTABanner } from "@/src/components/sections/CTABanner";
 
@@ -54,14 +54,8 @@ export default function ProcessPage() {
                 protection, restoration, amplification, elevation, and
                 continuous monitoring.
               </p>
-              <div className="mt-8 relative aspect-[16/10] border border-sand overflow-hidden bg-navy">
-                <Image
-                  src="/images/strategy-intelligence-desk.jpg"
-                  alt="Executive strategy table overlooking twilight skyline"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  className="object-cover"
-                />
+              <div className="mt-8">
+                <FrameworkFlowDiagram tone="light" />
               </div>
             </div>
 

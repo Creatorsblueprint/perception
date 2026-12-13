@@ -19,6 +19,8 @@ import { Reveal } from "@/src/components/ui/Reveal";
 import { CountUp } from "@/src/components/ui/CountUp";
 import { NetworkSignalGraphic } from "@/src/components/ui/NetworkSignalGraphic";
 import { SearchReputationMock } from "@/src/components/ui/SearchReputationMock";
+import { SentimentTrajectoryChart } from "@/src/components/ui/SentimentTrajectoryChart";
+import { PositioningMatrixDiagram } from "@/src/components/ui/PositioningMatrixDiagram";
 import { FAQAccordion } from "@/src/components/sections/FAQAccordion";
 import { CTABanner } from "@/src/components/sections/CTABanner";
 
@@ -201,15 +203,21 @@ export default async function ServiceDetailPage({
         service.slug === "protection-restoration") && (
         <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
           <Container>
-            <div className="relative aspect-[16/9] max-h-[420px] w-full border border-charcoal overflow-hidden bg-midnight">
-              <Image
-                src="/images/strategy-intelligence-desk.jpg"
-                alt="Strategic advisory desk overlooking twilight skyline"
-                fill
-                sizes="(max-width: 1360px) 100vw, 1360px"
-                className="object-cover"
-              />
-            </div>
+            <SentimentTrajectoryChart
+              mode={
+                service.slug === "crisis-management"
+                  ? "crisis"
+                  : "restoration"
+              }
+            />
+          </Container>
+        </section>
+      )}
+
+      {service.slug === "public-image" && (
+        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+          <Container>
+            <PositioningMatrixDiagram />
           </Container>
         </section>
       )}
