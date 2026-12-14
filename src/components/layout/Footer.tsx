@@ -106,12 +106,12 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={SITE.social.whatsapp}
+                  href={SITE.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-platinum/90 hover:text-ice transition-colors"
                 >
-                  WhatsApp Direct
+                  LinkedIn
                 </a>
               </li>
               <li className="pt-2 text-xs text-silver">

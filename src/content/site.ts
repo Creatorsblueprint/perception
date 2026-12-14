@@ -9,12 +9,11 @@ export const SITE = {
   email: "info@perception.ae",
   location: "Dubai, United Arab Emirates",
   appointmentNote: "Private consultations by appointment.",
-  // TODO: Replace placeholder Instagram and WhatsApp URLs with official handles/numbers
+  // TODO: Replace placeholder LinkedIn URL with official company page
   social: {
-    instagram: "https://instagram.com/perception.ae",
-    instagramHandle: "@perception.ae",
-    whatsapp: "https://wa.me/971000000000",
-    whatsappDisplay: "+971 00 000 0000 (Placeholder)",
+    instagram: "https://instagram.com/perception.cbae?bqrl=OWU1Z2praWp4MjU1",
+    instagramHandle: "@perception.cbae",
+    linkedin: "https://www.linkedin.com/company/perception-ae",
   },
   navLinks: [
     { label: "Services", href: "/services/" },

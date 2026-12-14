@@ -82,7 +82,7 @@ export function ContactForm() {
     const bodyLines = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,
-      `Phone / WhatsApp: ${phone.trim() || "Not provided"}`,
+      `Phone: ${phone.trim() || "Not provided"}`,
       `Profile: ${selectedAudience}`,
       `Area of Interest: ${selectedServiceTitle}`,
       `Urgent Situation: ${urgent ? "Yes" : "No"}`,
@@ -241,7 +241,7 @@ export function ContactForm() {
                 htmlFor="contact-phone"
                 className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
               >
-                Phone / WhatsApp (Optional)
+                Phone (Optional)
               </label>
               <input
                 id="contact-phone"

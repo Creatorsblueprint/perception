@@ -85,20 +85,20 @@ export default function ContactPage() {
                   </p>
                   <div className="flex flex-wrap gap-5 mt-1 text-sm">
                     <a
-                      href={SITE.social.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-platinum hover:text-ice underline underline-offset-4"
-                    >
-                      WhatsApp
-                    </a>
-                    <a
                       href={SITE.social.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-platinum hover:text-ice underline underline-offset-4"
                     >
                       Instagram ({SITE.social.instagramHandle})
+                    </a>
+                    <a
+                      href={SITE.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-platinum hover:text-ice underline underline-offset-4"
+                    >
+                      LinkedIn
                     </a>
                   </div>
                 </div>
