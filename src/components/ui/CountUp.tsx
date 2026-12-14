@@ -10,22 +10,25 @@ interface CountUpProps {
 
 export function CountUp({ value, suffix = "" }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const reduceMotion = useReducedMotion();
-  const [current, setCurrent] = useState(0);
+  // Always initialize with the real target value so static HTML and initial paint never show 0.
+  const [current, setCurrent] = useState(value);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!inView || reduceMotion) return;
+    if (!inView || reduceMotion || hasAnimated.current) return;
+    hasAnimated.current = true;
 
-    const duration = 1100;
+    const from = Math.round(value * 0.55);
+    const duration = 850;
     const start = performance.now();
     let frameId = 0;
 
     const step = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
-      // Cubic ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCurrent(Math.round(eased * value));
+      setCurrent(Math.round(from + (value - from) * eased));
       if (progress < 1) {
         frameId = requestAnimationFrame(step);
       }
@@ -35,7 +38,7 @@ export function CountUp({ value, suffix = "" }: CountUpProps) {
     return () => cancelAnimationFrame(frameId);
   }, [inView, value, reduceMotion]);
 
-  const displayed = reduceMotion ? value : inView ? current : 0;
+  const displayed = reduceMotion ? value : current;
 
   return (
     <span ref={ref} className="tabular-nums">
