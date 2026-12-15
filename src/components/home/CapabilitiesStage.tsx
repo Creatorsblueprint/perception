@@ -24,7 +24,7 @@ interface CapabilityItem {
   summary: string;
   highlights: string[];
   href: string;
-  visualType: "curve-restore" | "curve-crisis" | "image";
+  visualType: "keynote-bento" | "keynote-protocol" | "image";
   image?: string;
   imageAlt?: string;
   caption: string;
@@ -44,7 +44,7 @@ const CAPABILITIES: CapabilityItem[] = [
       "Search Protection",
     ],
     href: "/services/protection-restoration/",
-    visualType: "curve-restore",
+    visualType: "keynote-bento",
     caption: "Lawful Intervention & Sustainable Recovery",
   },
   {
@@ -60,7 +60,7 @@ const CAPABILITIES: CapabilityItem[] = [
       "Legal & Media Alignment",
     ],
     href: "/services/crisis-management/",
-    visualType: "curve-crisis",
+    visualType: "keynote-protocol",
     caption: "Immediate Attention. Measured Execution.",
   },
   {
@@ -96,6 +96,20 @@ const CAPABILITIES: CapabilityItem[] = [
     caption: "Discretion Is Not Optional",
   },
 ];
+
+const PROTECT_KEYNOTE_TILES = [
+  { metric: "Lawful", detail: "Intervention & takedown grounds" },
+  { metric: "360°", detail: "Comprehensive footprint audit" },
+  { metric: "Search", detail: "Google visibility restructuring" },
+  { metric: "Ongoing", detail: "Long-term risk safeguards" },
+] as const;
+
+const CRISIS_STEPS = [
+  { step: "01", title: "Assess", detail: "Rapid exposure triage" },
+  { step: "02", title: "Contain", detail: "Fact-based response" },
+  { step: "03", title: "Align", detail: "Legal & media counsel" },
+  { step: "04", title: "Recover", detail: "Post-crisis rebuilding" },
+] as const;
 
 export function CapabilitiesStage() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -184,7 +198,7 @@ export function CapabilitiesStage() {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-            {/* Left Interactive + Scroll-Synced Selector */}
+            {/* Left Scroll-Synced Selector */}
             <div className="lg:col-span-6 flex flex-col justify-between border-b border-sand">
               {CAPABILITIES.map((item, idx) => {
                 const isSelected = item.id === active.id;
@@ -236,8 +250,8 @@ export function CapabilitiesStage() {
               })}
             </div>
 
-            {/* Right Dynamic Stage with Spotlight Sheen */}
-            <SpotlightCard className="lg:col-span-6 border border-sand bg-midnight text-platinum p-7 sm:p-10 flex flex-col justify-between min-h-[420px]">
+            {/* Right Dynamic Stage with Apple Keynote Bento / Editorial Photo */}
+            <SpotlightCard className="lg:col-span-6 border border-sand bg-midnight text-platinum p-7 sm:p-10 flex flex-col justify-between min-h-[430px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
@@ -247,7 +261,7 @@ export function CapabilitiesStage() {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="flex-1 flex flex-col justify-between gap-8"
                 >
-                  {active.visualType === "image" && active.image ? (
+                  {active.visualType === "image" && active.image && (
                     <div className="relative aspect-[16/9] border border-charcoal overflow-hidden bg-navy">
                       <Image
                         src={active.image}
@@ -261,40 +275,61 @@ export function CapabilitiesStage() {
                         {active.caption}
                       </span>
                     </div>
-                  ) : (
-                    <div className="border border-charcoal bg-navy/60 p-5 sm:p-6">
-                      <div className="flex items-center justify-between mb-4">
+                  )}
+
+                  {active.visualType === "keynote-bento" && (
+                    <div className="grid grid-cols-2 border-t border-l border-charcoal bg-navy/55">
+                      {PROTECT_KEYNOTE_TILES.map((tile) => (
+                        <div
+                          key={tile.metric}
+                          className="border-r border-b border-charcoal p-5"
+                        >
+                          <p className="font-serif text-3xl sm:text-4xl text-ice leading-none">
+                            {tile.metric}
+                          </p>
+                          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-silver">
+                            {tile.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {active.visualType === "keynote-protocol" && (
+                    <div className="border border-charcoal bg-navy/55 p-5 sm:p-6 space-y-5">
+                      <div className="flex items-center justify-between">
                         <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-champagne">
                           {active.caption}
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">
-                          Illustrative
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-silver">
+                          Response Protocol
                         </span>
                       </div>
-                      <svg viewBox="0 0 420 120" fill="none" className="w-full h-auto">
-                        <line x1="20" y1="60" x2="400" y2="60" stroke="#2E3D4E" strokeDasharray="4 4" />
-                        <path
-                          d={
-                            active.visualType === "curve-crisis"
-                              ? "M 20 60 C 60 64, 80 96, 120 94 C 165 90, 215 62, 285 48 C 335 38, 370 30, 400 24"
-                              : "M 20 82 C 85 80, 145 72, 215 56 C 285 40, 345 30, 400 22"
-                          }
-                          stroke="#C5A059"
-                          strokeWidth="2"
-                        />
-                        <path
-                          d="M 20 64 C 95 72, 170 92, 260 98 C 330 102, 370 96, 400 94"
-                          stroke="#606E7E"
-                          strokeDasharray="4 4"
-                          strokeWidth="1.2"
-                        />
-                        <circle
-                          cx="400"
-                          cy={active.visualType === "curve-crisis" ? 24 : 22}
-                          r="4"
-                          fill="#C5A059"
-                        />
-                      </svg>
+
+                      <div className="grid grid-cols-4 gap-1.5">
+                        {CRISIS_STEPS.map((s, idx) => (
+                          <div key={s.step} className="space-y-2">
+                            <div
+                              className={`h-1 w-full ${
+                                idx === 0
+                                  ? "bg-champagne"
+                                  : idx === 1
+                                  ? "bg-champagne/65"
+                                  : "bg-charcoal"
+                              }`}
+                            />
+                            <p className="font-mono text-[10px] text-silver">
+                              {s.step}
+                            </p>
+                            <p className="font-serif text-xl text-ice leading-none">
+                              {s.title}
+                            </p>
+                            <p className="text-[11px] text-platinum/80 leading-snug">
+                              {s.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -339,3 +374,4 @@ export function CapabilitiesStage() {
     </section>
   );
 }
+

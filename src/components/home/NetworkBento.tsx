@@ -5,10 +5,11 @@ import { REGIONAL_PUBLICATIONS } from "@/src/content/services";
 import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { CountUp } from "@/src/components/ui/CountUp";
-import { NetworkSignalGraphic } from "@/src/components/ui/NetworkSignalGraphic";
 import { SpotlightCard } from "@/src/components/ui/SpotlightCard";
 import { ParallaxImage } from "@/src/components/ui/ParallaxImage";
 import { Reveal } from "@/src/components/ui/Reveal";
+
+const KEYNOTE_BARS = [28, 40, 52, 64, 78, 90, 100];
 
 export function NetworkBento() {
   return (
@@ -24,8 +25,9 @@ export function NetworkBento() {
           </p>
         </Reveal>
 
+        {/* Apple Keynote Style 5-Tile Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Card 1: 100M Audience Reach */}
+          {/* Tile 1: 100M Audience Reach + Keynote Proportional Scale */}
           <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/55 p-8 sm:p-10">
             <div className="h-full flex flex-col justify-between gap-8">
               <div className="flex items-center justify-between">
@@ -48,6 +50,15 @@ export function NetworkBento() {
                 <p className="mt-4 text-base text-platinum">
                   Combined potential creator audience
                 </p>
+
+                {/* Minimalist Keynote Scale Bar */}
+                <div className="mt-6 grid grid-cols-5 gap-1.5" aria-hidden="true">
+                  <div className="h-1 bg-champagne" />
+                  <div className="h-1 bg-champagne" />
+                  <div className="h-1 bg-champagne" />
+                  <div className="h-1 bg-champagne/70" />
+                  <div className="h-1 bg-charcoal" />
+                </div>
               </div>
 
               <p className="text-[11px] text-silver/85 border-t border-charcoal pt-4 leading-relaxed">
@@ -56,33 +67,7 @@ export function NetworkBento() {
             </div>
           </SpotlightCard>
 
-          {/* Card 2: Interactive Signal Map + 75 Nationalities */}
-          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/55 p-6 sm:p-8">
-            <div className="h-full flex flex-col justify-between gap-6">
-              <div className="grid grid-cols-2 gap-6 pb-4 border-b border-charcoal">
-                <div>
-                  <p className="font-serif text-4xl sm:text-5xl text-ice">
-                    <CountUp value={75} />
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
-                    Nationalities Represented
-                  </p>
-                </div>
-                <div>
-                  <p className="font-serif text-4xl sm:text-5xl text-ice">
-                    Global
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
-                    Multicultural Access
-                  </p>
-                </div>
-              </div>
-
-              <NetworkSignalGraphic className="!border-0 !bg-transparent !p-0" />
-            </div>
-          </SpotlightCard>
-
-          {/* Card 3: 450+ Creators */}
+          {/* Tile 2: 450+ Creators + Ascending Keynote Micro-Bars */}
           <SpotlightCard className="lg:col-span-4 border border-charcoal bg-navy/55 p-8 sm:p-10">
             <div className="h-full flex flex-col justify-between gap-8">
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
@@ -90,12 +75,32 @@ export function NetworkBento() {
               </span>
 
               <div>
-                <p className="font-serif text-5xl sm:text-6xl text-ice leading-none">
+                <p className="font-serif text-6xl sm:text-7xl text-ice leading-none">
                   <CountUp value={450} suffix="+" />
                 </p>
-                <p className="mt-3 text-base text-platinum">
+                <p className="mt-4 text-base text-platinum">
                   Creators within our network
                 </p>
+
+                {/* Keynote Ascending Proportion Bars */}
+                <div
+                  className="mt-6 flex items-end gap-2 h-12"
+                  aria-hidden="true"
+                >
+                  {KEYNOTE_BARS.map((pct, idx) => (
+                    <div
+                      key={pct}
+                      style={{ height: `${pct}%` }}
+                      className={`flex-1 ${
+                        idx >= 5
+                          ? "bg-champagne"
+                          : idx >= 3
+                          ? "bg-silver/65"
+                          : "bg-charcoal"
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
 
               <Link
@@ -111,13 +116,46 @@ export function NetworkBento() {
             </div>
           </SpotlightCard>
 
-          {/* Card 4: Regional Media & Editorial Opportunities with Parallax Studio Backdrop */}
-          <SpotlightCard className="lg:col-span-8 border border-charcoal bg-navy/70">
+          {/* Tile 3: 75 Nationalities & Global Multicultural Access */}
+          <SpotlightCard className="lg:col-span-3 border border-charcoal bg-navy/55 p-8 sm:p-10">
+            <div className="h-full flex flex-col justify-between gap-8">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+                Cultural Footprint
+              </span>
+
+              <div className="space-y-6">
+                <div>
+                  <p className="font-serif text-5xl sm:text-6xl text-ice leading-none">
+                    <CountUp value={75} />
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
+                    Nationalities Represented
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-charcoal">
+                  <p className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+                    Global
+                  </p>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
+                    Multicultural Access
+                  </p>
+                </div>
+              </div>
+
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-steel">
+                Multilingual Campaigns
+              </span>
+            </div>
+          </SpotlightCard>
+
+          {/* Tile 4: Regional Media & Editorial Opportunities with Parallax Studio Backdrop */}
+          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/70">
             <div className="relative h-full p-8 sm:p-10 flex flex-col justify-between gap-8">
               <ParallaxImage
                 src="/images/editorial-media-studio.jpg"
                 alt=""
-                sizes="(max-width: 1024px) 100vw, 66vw"
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 className="!absolute inset-0 pointer-events-none"
                 imageClassName="opacity-25"
               />
@@ -155,8 +193,49 @@ export function NetworkBento() {
               </p>
             </div>
           </SpotlightCard>
+
+          {/* Tile 5: Operating Principles Keynote Numbers */}
+          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/55 p-8 sm:p-10">
+            <div className="h-full flex flex-col justify-between gap-8">
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+                Engagement Standards
+              </span>
+
+              <div className="grid grid-cols-3 gap-4 border-t border-b border-charcoal py-6">
+                <div>
+                  <p className="font-serif text-4xl sm:text-5xl text-champagne leading-none">
+                    0
+                  </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-silver">
+                    Standard Packages
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+                    NDA
+                  </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-silver">
+                    Prior to Brief
+                  </p>
+                </div>
+                <div>
+                  <p className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+                    1:1
+                  </p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-silver">
+                    Private Channel
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-platinum/90 leading-relaxed">
+                Client approval required before any public communication.
+              </p>
+            </div>
+          </SpotlightCard>
         </div>
       </Container>
     </section>
   );
 }
+
