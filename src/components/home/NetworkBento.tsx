@@ -16,7 +16,7 @@ export function NetworkBento() {
       <Container>
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <div>
-            <Eyebrow className="mb-4">02 / Reach &amp; Influence</Eyebrow>
+            <Eyebrow className="mb-4">03 / Reach &amp; Influence</Eyebrow>
             <h2 className="text-section text-ice">Your Narrative. Amplified.</h2>
           </div>
           <p className="font-serif italic text-2xl text-silver">

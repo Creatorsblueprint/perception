@@ -37,7 +37,7 @@ export function ParallaxTestimonials({ items }: ParallaxTestimonialsProps) {
       <Container>
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
           <div>
-            <Eyebrow className="mb-4">04 / Results From Our Network</Eyebrow>
+            <Eyebrow className="mb-4">05 / Results From Our Network</Eyebrow>
             <h2 className="text-section text-ice">Proof, Not Promises.</h2>
           </div>
           <p className="text-xs font-mono uppercase tracking-[0.14em] text-silver">

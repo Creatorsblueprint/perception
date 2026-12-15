@@ -81,7 +81,7 @@ export default function HomePage() {
               </div>
 
               <div className="p-8 sm:p-12 lg:p-16 text-center">
-                <Eyebrow className="mb-5">05 / Discretion Is Not Optional</Eyebrow>
+                <Eyebrow className="mb-5">06 / Discretion Is Not Optional</Eyebrow>
                 <h2 className="text-display text-ice max-w-3xl mx-auto">
                   Own Your Narrative.
                 </h2>

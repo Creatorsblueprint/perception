@@ -1,23 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { AUDIENCES } from "@/src/content/audiences";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 
+const CYCLE_MS = 3800;
+
 export function AudiencePills() {
-  const [selectedId, setSelectedId] = useState(AUDIENCES[0].id);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { amount: 0.25 });
   const reduceMotion = useReducedMotion();
+
+  const [selectedId, setSelectedId] = useState(AUDIENCES[0].id);
+  const [paused, setPaused] = useState(false);
+
+  const isAutoCycling = inView && !paused && !reduceMotion;
+
+  useEffect(() => {
+    if (!isAutoCycling) return;
+
+    const timer = window.setInterval(() => {
+      setSelectedId((prev) => {
+        const currentIdx = AUDIENCES.findIndex((a) => a.id === prev);
+        const nextIdx = (currentIdx + 1) % AUDIENCES.length;
+        return AUDIENCES[nextIdx].id;
+      });
+    }, CYCLE_MS);
+
+    return () => window.clearInterval(timer);
+  }, [isAutoCycling]);
+
+  function handleSelect(id: string) {
+    setPaused(true);
+    setSelectedId(id);
+  }
+
   const active = AUDIENCES.find((a) => a.id === selectedId) ?? AUDIENCES[0];
 
   return (
-    <div className="pb-20 mb-20 border-b border-sand">
+    <div ref={containerRef} className="pb-20 mb-20 border-b border-sand">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <Eyebrow tone="light" className="mb-3">
-            03 / Who We Support
+            04 / Who We Support
           </Eyebrow>
           <h2 className="text-section text-ink">
             For Those Whose Names Carry Weight.
@@ -49,14 +77,24 @@ export function AudiencePills() {
               type="button"
               role="tab"
               aria-selected={isSelected}
-              onClick={() => setSelectedId(aud.id)}
-              className={`px-4 py-2.5 border font-sans text-xs sm:text-sm transition-colors duration-200 ${
+              onClick={() => handleSelect(aud.id)}
+              className={`relative overflow-hidden px-4 py-2.5 border font-sans text-xs sm:text-sm transition-colors duration-200 ${
                 isSelected
                   ? "bg-midnight border-midnight text-ice"
                   : "border-sand bg-stone/40 text-ink hover:border-ink/60"
               }`}
             >
-              {aud.title}
+              <span>{aud.title}</span>
+              {isSelected && isAutoCycling && (
+                <motion.span
+                  key={`progress-${aud.id}`}
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] bg-champagne origin-left"
+                />
+              )}
             </button>
           );
         })}

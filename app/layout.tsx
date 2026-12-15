@@ -6,6 +6,7 @@ import { Header } from "@/src/components/layout/Header";
 import { Footer } from "@/src/components/layout/Footer";
 import { SmoothScrollProvider } from "@/src/components/layout/SmoothScrollProvider";
 import { ScrollProgressBar } from "@/src/components/ui/ScrollProgressBar";
+import { FloatingInstagramCTA } from "@/src/components/ui/FloatingInstagramCTA";
 import { JsonLd } from "@/src/components/seo/JsonLd";
 
 const instrumentSerif = Instrument_Serif({
@@ -119,6 +120,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <FloatingInstagramCTA />
         </SmoothScrollProvider>
       </body>
     </html>
