@@ -13,7 +13,7 @@ export const SITE = {
   social: {
     instagram: "https://instagram.com/perception.cbae?bqrl=OWU1Z2praWp4MjU1",
     instagramHandle: "@perception.cbae",
-    linkedin: "https://www.linkedin.com/company/perception-ae",
+    linkedin: "https://www.linkedin.com/in/perception-uae-b88868455",
   },
   navLinks: [
     { label: "Services", href: "/services/" },

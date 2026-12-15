@@ -45,7 +45,7 @@ export function AudiencePills() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <Eyebrow tone="light" className="mb-3">
-            04 / Who We Support
+            02 / Who We Support
           </Eyebrow>
           <h2 className="text-section text-ink">
             For Those Whose Names Carry Weight.

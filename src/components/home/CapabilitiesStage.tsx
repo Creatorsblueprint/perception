@@ -158,7 +158,7 @@ export function CapabilitiesStage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 lg:mb-12">
             <div>
               <Eyebrow tone="light" className="mb-3">
-                02 / Capabilities
+                04 / Capabilities
               </Eyebrow>
               <h2 className="text-section text-ink max-w-2xl">
                 Precision Across Every Dimension of Reputation.

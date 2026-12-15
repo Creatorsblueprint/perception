@@ -24,22 +24,22 @@ export default function HomePage() {
       {/* 01 — MULTI-PLANE PARALLAX HERO */}
       <ParallaxHero />
 
-      {/* 02 — STICKY SCROLLYTELLING MANIFESTO (Deep Navy) */}
+      {/* 01 — STICKY SCROLLYTELLING MANIFESTO (Deep Navy) */}
       <ScrollManifesto />
 
-      {/* 03 — INTERACTIVE CAPABILITIES STAGE (Warm Alabaster) */}
-      <CapabilitiesStage />
-
-      {/* 04 — NETWORK & MEDIA SPOTLIGHT BENTO GRID (Midnight Blue) */}
-      <NetworkBento />
-
-      {/* 05 — AUDIENCE TRIAGE & PUBLIC COLLABORATIONS (Warm Alabaster) */}
+      {/* 02 — AUDIENCE TRIAGE & PUBLIC COLLABORATIONS (Warm Alabaster) */}
       <section className="bg-alabaster text-ink-muted border-t border-sand py-28 sm:py-36 lg:py-44">
         <Container>
           <AudiencePills />
           <ClientsSection items={CLIENTS} surface="light" embedded />
         </Container>
       </section>
+
+      {/* 03 — NETWORK & MEDIA SPOTLIGHT BENTO GRID (Midnight Blue) */}
+      <NetworkBento />
+
+      {/* 04 — INTERACTIVE CAPABILITIES STAGE (Warm Alabaster) */}
+      <CapabilitiesStage />
 
       {/* 06 — PARALLAX TESTIMONIALS SPOTLIGHT (All 4 Visible, Deep Navy) */}
       <ParallaxTestimonials items={TESTIMONIALS} />
