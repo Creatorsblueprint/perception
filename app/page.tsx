@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE } from "@/src/content/site";
@@ -7,28 +6,34 @@ import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Button } from "@/src/components/ui/Button";
 import { ApertureGraphic } from "@/src/components/ui/ApertureGraphic";
+import { ParallaxImage } from "@/src/components/ui/ParallaxImage";
+import { SpotlightCard } from "@/src/components/ui/SpotlightCard";
 import { Reveal } from "@/src/components/ui/Reveal";
 import { ParallaxHero } from "@/src/components/home/ParallaxHero";
+import { ScrollManifesto } from "@/src/components/home/ScrollManifesto";
 import { CapabilitiesStage } from "@/src/components/home/CapabilitiesStage";
 import { NetworkBento } from "@/src/components/home/NetworkBento";
 import { AudiencePills } from "@/src/components/home/AudiencePills";
-import { TestimonialCarousel } from "@/src/components/home/TestimonialCarousel";
+import { ParallaxTestimonials } from "@/src/components/home/ParallaxTestimonials";
 import { ClientsSection } from "@/src/components/sections/ClientsSection";
 import { CaseStudiesSection } from "@/src/components/sections/CaseStudiesSection";
 
 export default function HomePage() {
   return (
     <>
-      {/* 01 — PARALLAX HERO */}
+      {/* 01 — MULTI-PLANE PARALLAX HERO */}
       <ParallaxHero />
 
-      {/* 02 — INTERACTIVE CAPABILITIES STAGE (Warm Alabaster) */}
+      {/* 02 — STICKY SCROLLYTELLING MANIFESTO (Deep Navy) */}
+      <ScrollManifesto />
+
+      {/* 03 — INTERACTIVE CAPABILITIES STAGE (Warm Alabaster) */}
       <CapabilitiesStage />
 
-      {/* 03 — NETWORK & MEDIA BENTO GRID (Midnight Blue) */}
+      {/* 04 — NETWORK & MEDIA SPOTLIGHT BENTO GRID (Midnight Blue) */}
       <NetworkBento />
 
-      {/* 04 — AUDIENCE TRIAGE & PUBLIC COLLABORATIONS (Warm Alabaster) */}
+      {/* 05 — AUDIENCE TRIAGE & PUBLIC COLLABORATIONS (Warm Alabaster) */}
       <section className="bg-alabaster text-ink-muted border-t border-sand py-28 sm:py-36 lg:py-44">
         <Container>
           <AudiencePills />
@@ -36,13 +41,13 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* 05 — CONFIDENTIAL TESTIMONIAL CAROUSEL (Deep Navy) */}
-      <TestimonialCarousel items={TESTIMONIALS} />
+      {/* 06 — PARALLAX TESTIMONIALS SPOTLIGHT (All 4 Visible, Deep Navy) */}
+      <ParallaxTestimonials items={TESTIMONIALS} />
 
       {/* Optional Case Studies — stays hidden until client supplies verified mandates */}
       <CaseStudiesSection items={CASE_STUDIES} />
 
-      {/* 06 — PRIVATE OFFICE FINALE & INVITATION (Midnight Blue) */}
+      {/* 07 — PRIVATE OFFICE FINALE & INVITATION (Midnight Blue) */}
       <section className="relative overflow-hidden bg-midnight border-t border-charcoal py-28 sm:py-36 lg:py-44">
         <div className="absolute inset-0 flex items-center justify-center opacity-40 pointer-events-none">
           <ApertureGraphic
@@ -53,20 +58,19 @@ export default function HomePage() {
 
         <Container className="relative z-10">
           <Reveal>
-            <div className="border border-charcoal bg-navy/75 backdrop-blur-sm overflow-hidden">
-              <div className="relative h-48 sm:h-64 border-b border-charcoal overflow-hidden">
-                <Image
+            <SpotlightCard className="border border-charcoal bg-navy/75 backdrop-blur-sm">
+              <div className="relative h-56 sm:h-72 border-b border-charcoal overflow-hidden">
+                <ParallaxImage
                   src="/images/private-advisory-lounge.jpg"
                   alt="Private executive consultation lounge in Dubai"
-                  fill
                   sizes="(max-width: 1360px) 100vw, 1360px"
-                  className="object-cover"
+                  className="w-full h-full"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy via-navy/35 to-transparent"
                 />
-                <div className="absolute bottom-5 left-6 right-6 sm:left-12 sm:right-12 flex flex-wrap items-center justify-between gap-4">
+                <div className="pointer-events-none absolute bottom-5 left-6 right-6 sm:left-12 sm:right-12 flex flex-wrap items-center justify-between gap-4">
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-champagne">
                     Private Office · {SITE.location}
                   </span>
@@ -114,7 +118,7 @@ export default function HomePage() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </SpotlightCard>
           </Reveal>
         </Container>
       </section>

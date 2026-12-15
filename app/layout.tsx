@@ -4,6 +4,8 @@ import "./globals.css";
 import { SITE } from "@/src/content/site";
 import { Header } from "@/src/components/layout/Header";
 import { Footer } from "@/src/components/layout/Footer";
+import { SmoothScrollProvider } from "@/src/components/layout/SmoothScrollProvider";
+import { ScrollProgressBar } from "@/src/components/ui/ScrollProgressBar";
 import { JsonLd } from "@/src/components/seo/JsonLd";
 
 const instrumentSerif = Instrument_Serif({
@@ -108,12 +110,16 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <div aria-hidden="true" className="grain-overlay" />
+        <ScrollProgressBar />
         <JsonLd data={organizationJsonLd} />
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScrollProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

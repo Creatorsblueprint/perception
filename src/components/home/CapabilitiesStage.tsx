@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
 import { Button } from "@/src/components/ui/Button";
+import { SpotlightCard } from "@/src/components/ui/SpotlightCard";
 
 interface CapabilityItem {
   id: string;
@@ -161,8 +162,8 @@ export function CapabilitiesStage() {
             })}
           </div>
 
-          {/* Right Dynamic Stage */}
-          <div className="lg:col-span-6 border border-sand bg-midnight text-platinum p-7 sm:p-10 flex flex-col justify-between min-h-[420px]">
+          {/* Right Dynamic Stage with Spotlight Sheen */}
+          <SpotlightCard className="lg:col-span-6 border border-sand bg-midnight text-platinum p-7 sm:p-10 flex flex-col justify-between min-h-[420px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
@@ -254,7 +255,7 @@ export function CapabilitiesStage() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </SpotlightCard>
         </div>
       </Container>
     </section>

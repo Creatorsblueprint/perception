@@ -42,13 +42,17 @@ export function ClientsSection({
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:pb-6">
         {items.map((client, idx) => (
-          <Reveal key={client.id} delay={idx * 0.05}>
+          <Reveal
+            key={client.id}
+            delay={idx * 0.05}
+            className={idx % 2 === 1 ? "lg:translate-y-6" : ""}
+          >
             <article
-              className={`group h-full border transition-colors duration-300 flex flex-col ${
+              className={`group h-full border transition-all duration-300 flex flex-col ${
                 isLight
-                  ? "border-sand hover:border-ink/60 bg-stone/45"
+                  ? "border-sand hover:border-ink/60 bg-stone/45 hover:bg-stone/80"
                   : "border-charcoal hover:border-silver/70 bg-navy/40"
               }`}
             >
@@ -69,7 +73,7 @@ export function ClientsSection({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/70 via-transparent to-transparent opacity-80 group-hover:opacity-45 transition-opacity duration-500"
                 />
-                <span className="absolute top-3.5 left-3.5 font-mono text-[10px] tracking-[0.14em] text-ice/85 bg-midnight/75 border border-charcoal/80 px-2 py-0.5">
+                <span className="absolute top-3.5 left-3.5 font-mono text-[10px] tracking-[0.14em] text-ice/85 group-hover:text-champagne bg-midnight/80 border border-charcoal/80 px-2 py-0.5 transition-colors">
                   {client.index}
                 </span>
               </div>
