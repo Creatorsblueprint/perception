@@ -100,7 +100,6 @@ export function ParallaxHero() {
               href="/contact/?service=crisis-management&urgent=true"
               className="group inline-flex items-center justify-center gap-2.5 h-[52px] px-6 border border-charcoal hover:border-champagne/70 bg-midnight/70 backdrop-blur-sm text-platinum hover:text-ice font-sans text-xs uppercase tracking-[0.12em] transition-colors duration-200"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-champagne" />
               <span>Urgent Matter? Crisis Desk</span>
               <ArrowRight
                 aria-hidden="true"
