@@ -5,7 +5,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import type { Testimonial } from "@/src/content/social-proof";
 import { Container } from "@/src/components/layout/Container";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
-import { SpotlightCard } from "@/src/components/ui/SpotlightCard";
 import { Reveal } from "@/src/components/ui/Reveal";
 
 interface ParallaxTestimonialsProps {
@@ -21,8 +20,8 @@ export function ParallaxTestimonials({ items }: ParallaxTestimonialsProps) {
     offset: ["start end", "end start"],
   });
 
-  const leftY = useTransform(scrollYProgress, [0, 1], [22, -22]);
-  const rightY = useTransform(scrollYProgress, [0, 1], [-22, 22]);
+  const leftY = useTransform(scrollYProgress, [0, 1], [20, -20]);
+  const rightY = useTransform(scrollYProgress, [0, 1], [-20, 20]);
 
   if (items.length === 0) return null;
 
@@ -32,21 +31,22 @@ export function ParallaxTestimonials({ items }: ParallaxTestimonialsProps) {
   return (
     <section
       ref={sectionRef}
-      className="bg-navy border-t border-charcoal py-28 sm:py-36 lg:py-44 overflow-hidden"
+      className="bg-alabaster text-ink-muted border-t border-sand py-28 sm:py-36 overflow-hidden"
     >
       <Container>
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
           <div>
-            <Eyebrow className="mb-4">05 / Results From Our Network</Eyebrow>
-            <h2 className="text-section text-ice">Proof, Not Promises.</h2>
+            <Eyebrow tone="light" className="mb-4">
+              04 / Private Client Feedback
+            </Eyebrow>
+            <h2 className="text-section text-ink">Proof, Not Promises.</h2>
           </div>
-          <p className="text-xs font-mono uppercase tracking-[0.14em] text-silver">
-            Confidential Mandates · Anonymous Client Feedback
+          <p className="text-xs font-mono uppercase tracking-[0.14em] text-ink-subtle">
+            Confidential Mandates · Anonymous
           </p>
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
-          {/* Left Column */}
           <motion.div
             style={reduceMotion ? undefined : { y: leftY }}
             className="space-y-6 lg:space-y-8 will-change-transform"
@@ -54,34 +54,31 @@ export function ParallaxTestimonials({ items }: ParallaxTestimonialsProps) {
             {leftItems.map((item) => {
               const displayIdx = items.indexOf(item) + 1;
               return (
-                <SpotlightCard
+                <blockquote
                   key={item.id}
-                  className="border border-charcoal bg-midnight/65 p-8 sm:p-11"
+                  className="border border-sand bg-stone/60 hover:bg-stone/90 transition-colors p-8 sm:p-11 rounded-none flex flex-col justify-between gap-8"
                 >
-                  <blockquote className="flex flex-col justify-between gap-8">
-                    <div className="space-y-5">
-                      <span className="font-mono text-xs text-champagne tracking-[0.14em] block">
-                        {String(displayIdx).padStart(2, "0")}
-                      </span>
-                      <p className="font-serif text-2xl sm:text-[28px] text-ice leading-[1.3]">
-                        &ldquo;{item.quote}&rdquo;
-                      </p>
-                    </div>
-                    <footer className="pt-5 border-t border-charcoal/80 flex items-center justify-between gap-4">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-ice">
-                        {item.attribution}
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
-                        {item.role}
-                      </span>
-                    </footer>
-                  </blockquote>
-                </SpotlightCard>
+                  <div className="space-y-5">
+                    <span className="font-mono text-xs text-ink-subtle tracking-[0.14em] block">
+                      {String(displayIdx).padStart(2, "0")}
+                    </span>
+                    <p className="font-serif text-2xl sm:text-[28px] text-ink leading-[1.3]">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                  <footer className="pt-5 border-t border-sand flex items-center justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink">
+                      {item.attribution}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+                      {item.role}
+                    </span>
+                  </footer>
+                </blockquote>
               );
             })}
           </motion.div>
 
-          {/* Right Column (Counter-parallax + vertical editorial offset) */}
           <motion.div
             style={reduceMotion ? undefined : { y: rightY }}
             className="space-y-6 lg:space-y-8 md:mt-12 will-change-transform"
@@ -89,29 +86,27 @@ export function ParallaxTestimonials({ items }: ParallaxTestimonialsProps) {
             {rightItems.map((item) => {
               const displayIdx = items.indexOf(item) + 1;
               return (
-                <SpotlightCard
+                <blockquote
                   key={item.id}
-                  className="border border-charcoal bg-midnight/65 p-8 sm:p-11"
+                  className="border border-sand bg-stone/60 hover:bg-stone/90 transition-colors p-8 sm:p-11 rounded-none flex flex-col justify-between gap-8"
                 >
-                  <blockquote className="flex flex-col justify-between gap-8">
-                    <div className="space-y-5">
-                      <span className="font-mono text-xs text-champagne tracking-[0.14em] block">
-                        {String(displayIdx).padStart(2, "0")}
-                      </span>
-                      <p className="font-serif text-2xl sm:text-[28px] text-ice leading-[1.3]">
-                        &ldquo;{item.quote}&rdquo;
-                      </p>
-                    </div>
-                    <footer className="pt-5 border-t border-charcoal/80 flex items-center justify-between gap-4">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-ice">
-                        {item.attribution}
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-silver">
-                        {item.role}
-                      </span>
-                    </footer>
-                  </blockquote>
-                </SpotlightCard>
+                  <div className="space-y-5">
+                    <span className="font-mono text-xs text-ink-subtle tracking-[0.14em] block">
+                      {String(displayIdx).padStart(2, "0")}
+                    </span>
+                    <p className="font-serif text-2xl sm:text-[28px] text-ink leading-[1.3]">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                  <footer className="pt-5 border-t border-sand flex items-center justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-ink">
+                      {item.attribution}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+                      {item.role}
+                    </span>
+                  </footer>
+                </blockquote>
               );
             })}
           </motion.div>

@@ -16,7 +16,7 @@ export function FloatingInstagramCTA() {
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center gap-2.5 px-4 py-3 bg-midnight/90 backdrop-blur-md border border-champagne/65 hover:border-champagne hover:bg-navy text-ice shadow-[0_14px_40px_rgba(0,0,0,0.45)] transition-colors duration-200"
+      className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-none bg-midnight/90 backdrop-blur-md border border-champagne/65 hover:border-champagne hover:bg-navy text-ice shadow-[0_14px_40px_rgba(0,0,0,0.45)] transition-colors duration-200"
     >
       <svg
         viewBox="0 0 24 24"

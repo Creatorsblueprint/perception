@@ -25,7 +25,7 @@ function ScrubWord({ word, progress, range, isHighlight }: ScrubWordProps) {
   return (
     <motion.span
       style={{ opacity }}
-      className={isHighlight ? "italic text-champagne" : "text-ice"}
+      className={isHighlight ? "italic text-champagne-light" : "text-ice"}
     >
       {word}
     </motion.span>
@@ -85,21 +85,22 @@ export function ScrollManifesto() {
       className="relative h-[165vh] bg-navy border-t border-charcoal"
     >
       <div className="sticky top-0 h-[100svh] flex items-center py-20 overflow-hidden">
-        {/* Subtle depth backdrop glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(25,48,73,0.45)_0%,_rgba(12,32,53,0)_68%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(25,48,73,0.5)_0%,_rgba(12,32,53,0)_68%)]"
         />
 
         <Container className="relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <Eyebrow className="mb-8">{statement.eyebrow}</Eyebrow>
+            <Eyebrow className="mb-10 !text-champagne/90">
+              {statement.eyebrow}
+            </Eyebrow>
 
-            <div className="space-y-3 sm:space-y-5">
+            <div className="space-y-3 sm:space-y-4">
               {linesWithWords.map((words, lineIdx) => (
                 <p
                   key={lineIdx}
-                  className="font-serif text-3xl sm:text-5xl lg:text-[62px] leading-[1.08]"
+                  className="font-serif text-3xl sm:text-5xl lg:text-[64px] leading-[1.06]"
                 >
                   {words.map((word, wordIdx) => {
                     const idx = runningIndex++;

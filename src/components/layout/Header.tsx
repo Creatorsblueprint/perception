@@ -53,8 +53,8 @@ export function Header() {
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
           scrolled || servicesOpen
-            ? "bg-midnight/90 backdrop-blur-md border-b border-charcoal/80"
-            : "bg-transparent border-b border-transparent"
+            ? "bg-midnight/92 backdrop-blur-md border-b border-white/[0.08]"
+            : "bg-transparent border-b border-white/[0.06]"
         }`}
       >
         <Container wide>
@@ -135,15 +135,15 @@ export function Header() {
 
                       {servicesOpen && (
                         <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[640px]">
-                          <div className="bg-navy border border-charcoal shadow-[0_24px_80px_rgba(0,0,0,0.45)] p-6">
+                          <div className="bg-navy border border-charcoal shadow-[0_24px_80px_rgba(0,0,0,0.5)] p-6">
                             <div className="flex items-center justify-between pb-3 mb-4 border-b border-charcoal">
-                              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+                              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-champagne">
                                 Seven Dimensions of Advisory
                               </span>
                               <Link
                                 href="/services/"
                                 onClick={() => setServicesOpen(false)}
-                                className="font-mono text-[11px] uppercase tracking-[0.14em] text-ice hover:text-silver transition-colors"
+                                className="font-mono text-[11px] uppercase tracking-[0.14em] text-ice hover:text-champagne transition-colors"
                               >
                                 View All →
                               </Link>
@@ -155,10 +155,10 @@ export function Header() {
                                   key={service.slug}
                                   href={`/services/${service.slug}/`}
                                   onClick={() => setServicesOpen(false)}
-                                  className="group py-2.5 border-b border-charcoal/50 hover:border-silver/60 transition-colors"
+                                  className="group py-2.5 border-b border-charcoal/50 hover:border-champagne/60 transition-colors"
                                 >
                                   <div className="flex items-baseline justify-between gap-2">
-                                    <span className="font-serif text-lg text-ice group-hover:text-silver transition-colors">
+                                    <span className="font-serif text-lg text-ice group-hover:text-champagne-light transition-colors">
                                       {service.title}
                                     </span>
                                     <span className="font-mono text-[10px] text-silver">
@@ -177,11 +177,11 @@ export function Header() {
                                 Facing an immediate reputational situation?
                               </span>
                               <Link
-                                href="/services/crisis-management/"
+                                href="/contact/?service=crisis-management&urgent=true"
                                 onClick={() => setServicesOpen(false)}
-                                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ice hover:text-silver transition-colors"
+                                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-champagne hover:text-ice transition-colors"
                               >
-                                <span>Crisis Response</span>
+                                <span>Crisis Desk</span>
                                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </Link>
                             </div>
@@ -208,8 +208,12 @@ export function Header() {
 
             <div className="flex items-center gap-4">
               <div className="hidden lg:block">
-                <Button href="/contact/" variant="outline-champagne">
-                  {SITE.ctaLabel}
+                <Button
+                  href="/contact/"
+                  variant="outline-champagne"
+                  icon="arrow-up-right"
+                >
+                  Book Private Consultation
                 </Button>
               </div>
               <button
@@ -218,7 +222,7 @@ export function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 text-ice hover:text-silver transition-colors"
+                className="lg:hidden p-2 text-ice hover:text-champagne transition-colors"
               >
                 <Menu className="w-6 h-6" />
               </button>

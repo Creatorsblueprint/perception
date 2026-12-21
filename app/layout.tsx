@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/png",
-        alt: `${SITE.name} — ${SITE.tagline} ${SITE.subtitle} in Dubai. Request a private consultation at perception.ae.`,
+        alt: `${SITE.name} — ${SITE.tagline} ${SITE.subtitle} in Dubai. Book a private consultation at perception.ae.`,
       },
     ],
   },
