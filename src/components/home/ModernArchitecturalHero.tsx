@@ -62,7 +62,7 @@ export function ModernArchitecturalHero() {
     <section
       ref={heroRef}
       onPointerMove={handlePointerMove}
-      className="relative min-h-[100svh] flex flex-col justify-between pt-20 bg-midnight overflow-hidden border-b border-white/[0.08]"
+      className="relative min-h-[100svh] flex flex-col justify-between pt-16 sm:pt-20 bg-midnight overflow-hidden border-b border-white/[0.08]"
     >
       {/* Subtle Architectural Backdrop — Dimmed/Blurred Base + Sharp Cursor Focus Reveal */}
       <motion.div
@@ -70,24 +70,24 @@ export function ModernArchitecturalHero() {
         style={reduceMotion ? undefined : { y: bgY }}
         className="absolute inset-0 -top-8 -bottom-16 pointer-events-none select-none will-change-transform"
       >
-        {/* Base dimmed/soft architecture */}
+        {/* Base architecture — centered & crisp on mobile, softly blurred on desktop */}
         <Image
           src="/images/dubai-obsidian-reflection.jpg"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_50%] opacity-35 blur-[3px]"
+          className="object-cover object-[50%_38%] lg:object-[62%_50%] opacity-60 sm:opacity-55 blur-0 lg:blur-[2px] brightness-110"
         />
 
-        {/* Crisp architecture revealed smoothly by circular focus mask */}
+        {/* Crisp architecture revealed smoothly by circular focus mask on desktop */}
         {!reduceMotion && (
           <motion.div
             style={{
               WebkitMaskImage: focusMask,
               maskImage: focusMask,
             }}
-            className="absolute inset-0"
+            className="hidden lg:block absolute inset-0"
           >
             <Image
               src="/images/dubai-obsidian-reflection.jpg"
@@ -95,20 +95,20 @@ export function ModernArchitecturalHero() {
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[68%_50%] opacity-80"
+              className="object-cover object-[62%_50%] opacity-95 brightness-110"
             />
           </motion.div>
         )}
 
-        {/* Warm champagne ambient rim light behind right side */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_46%,_rgba(197,160,89,0.11)_0%,_rgba(4,22,40,0)_50%)]" />
-        {/* Directional contrast vignette protecting headline legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/78 to-midnight/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight via-transparent to-midnight/45" />
+        {/* Warm champagne ambient rim light */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,_rgba(197,160,89,0.16)_0%,_rgba(4,22,40,0)_55%)] lg:bg-[radial-gradient(circle_at_72%_46%,_rgba(197,160,89,0.16)_0%,_rgba(4,22,40,0)_52%)]" />
+        {/* Directional contrast vignette protecting headline legibility on desktop */}
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-midnight/90 via-midnight/52 to-midnight/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/35 to-midnight/50 lg:from-midnight/95 lg:via-transparent lg:to-midnight/35" />
       </motion.div>
 
       {/* Main Architectural Grid Stage */}
-      <div className="relative z-10 flex-1 flex items-center py-16 sm:py-24">
+      <div className="relative z-10 flex-1 flex items-center py-10 sm:py-20 lg:py-24">
         <Container wide className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Column: Crisp Editorial Headline & Sharp CTAs */}
@@ -116,7 +116,7 @@ export function ModernArchitecturalHero() {
               style={reduceMotion ? undefined : { y: textY }}
               className="lg:col-span-7 will-change-transform"
             >
-              <Eyebrow className="mb-7 !text-champagne/90">
+              <Eyebrow className="mb-4 sm:mb-7 !text-champagne/90">
                 {SITE.subtitle} · Dubai
               </Eyebrow>
 
@@ -155,7 +155,7 @@ export function ModernArchitecturalHero() {
                   delay: 0.25,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-8 text-base sm:text-lg text-platinum/90 max-w-xl leading-relaxed font-light"
+                className="mt-5 sm:mt-8 text-base sm:text-lg text-platinum/90 max-w-xl leading-relaxed font-light"
               >
                 Discreet reputation protection, crisis response, and strategic
                 influence for names that carry weight.
@@ -169,7 +169,7 @@ export function ModernArchitecturalHero() {
                   delay: 0.36,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4"
+                className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
               >
                 <Button href="/contact/" icon="arrow-up-right">
                   Book Private Consultation
@@ -261,8 +261,8 @@ export function ModernArchitecturalHero() {
       {/* Bottom Architectural Status Strip */}
       <div className="relative z-10 border-t border-white/[0.08] bg-midnight/60 backdrop-blur-sm">
         <Container wide>
-          <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-silver">
+            <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2">
               <span className="text-ice">24/7 Rapid Response</span>
               <span className="text-steel" aria-hidden="true">
                 ·

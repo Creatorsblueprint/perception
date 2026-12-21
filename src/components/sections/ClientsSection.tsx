@@ -42,7 +42,7 @@ export function ClientsSection({
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:pb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-6 lg:pb-6">
         {items.map((client, idx) => (
           <Reveal
             key={client.id}
@@ -65,7 +65,7 @@ export function ClientsSection({
                   src={client.image}
                   alt={`${client.name} — ${client.role}`}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                  sizes="(max-width: 1024px) 50vw, 20vw"
                   style={{ objectPosition: client.objectPosition ?? "50% 15%" }}
                   className="object-cover scale-[1.02] grayscale contrast-[1.06] brightness-[0.94] group-hover:grayscale-0 group-hover:brightness-100 group-hover:scale-[1.06] transition-all duration-500 ease-out"
                 />
@@ -78,10 +78,10 @@ export function ClientsSection({
                 </span>
               </div>
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
+              <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <h3
-                    className={`font-serif text-2xl transition-colors ${
+                    className={`font-serif text-lg sm:text-2xl leading-snug transition-colors ${
                       isLight
                         ? "text-ink group-hover:text-ink-subtle"
                         : "text-ice group-hover:text-silver"
@@ -90,7 +90,7 @@ export function ClientsSection({
                     {client.name}
                   </h3>
                   <p
-                    className={`mt-1.5 text-xs sm:text-sm leading-relaxed ${
+                    className={`mt-1.5 text-[11px] sm:text-sm leading-relaxed ${
                       isLight ? "text-ink-muted" : "text-platinum/85"
                     }`}
                   >

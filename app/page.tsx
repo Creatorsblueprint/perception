@@ -26,7 +26,7 @@ export default function HomePage() {
       <ScrollManifesto />
 
       {/* 02 — WHO WE SUPPORT (Horizontal Editorial Cards) & PUBLIC COLLABORATIONS (Warm Alabaster) */}
-      <section className="bg-alabaster text-ink-muted border-t border-sand py-28 sm:py-36">
+      <section className="bg-alabaster text-ink-muted border-t border-sand py-20 sm:py-28 lg:py-36">
         <Container>
           <AudienceCarouselCards />
           <ClientsSection items={CLIENTS} surface="light" embedded />
@@ -43,7 +43,7 @@ export default function HomePage() {
       <CaseStudiesSection items={CASE_STUDIES} />
 
       {/* 05 — PRIVATE CONSULTATIONS INVITATION FINALE (Midnight Blue) */}
-      <section className="relative overflow-hidden bg-midnight border-t border-charcoal py-28 sm:py-36">
+      <section className="relative overflow-hidden bg-midnight border-t border-charcoal py-20 sm:py-28 lg:py-36">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(197,160,89,0.08)_0%,_rgba(4,22,40,0)_62%)]"
@@ -51,7 +51,7 @@ export default function HomePage() {
 
         <Container className="relative z-10">
           <Reveal>
-            <SpotlightCard className="border border-charcoal bg-navy/70 rounded-none p-10 sm:p-16 lg:p-20 text-center">
+            <SpotlightCard className="border border-charcoal bg-navy/70 rounded-none p-7 sm:p-16 lg:p-20 text-center">
               <div className="flex justify-center mb-8">
                 <Image
                   src="/logos/perception-by-cb-light.png"
@@ -76,13 +76,14 @@ export default function HomePage() {
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button href="/contact/" icon="arrow-up-right">
+                <Button href="/contact/" icon="arrow-up-right" className="w-full sm:w-auto">
                   Book Private Consultation
                 </Button>
                 <Button
                   href={`mailto:${SITE.email}`}
                   variant="secondary"
                   external
+                  className="w-full sm:w-auto"
                 >
                   {SITE.email}
                 </Button>

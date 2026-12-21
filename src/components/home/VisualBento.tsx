@@ -13,7 +13,7 @@ const KEYNOTE_BARS = [28, 42, 54, 66, 78, 90, 100];
 
 export function VisualBento() {
   return (
-    <section className="bg-midnight border-t border-charcoal py-28 sm:py-36">
+    <section className="bg-midnight border-t border-charcoal py-20 sm:py-28 lg:py-36">
       <Container>
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
@@ -45,10 +45,10 @@ export function VisualBento() {
         {/* Sharp Architectural Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Card 1: Protect & Restore */}
-          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/60 rounded-none min-h-[380px] sm:min-h-[420px]">
+          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/60 rounded-none min-h-[300px] sm:min-h-[420px]">
             <Link
               href="/services/protection-restoration/"
-              className="group relative flex flex-col justify-between h-full p-8 sm:p-10"
+              className="group relative flex flex-col justify-between h-full p-6 sm:p-10"
             >
               <ParallaxImage
                 src="/images/refraction-glass.jpg"
@@ -71,8 +71,8 @@ export function VisualBento() {
                 </span>
               </div>
 
-              <div className="relative z-10 max-w-lg mt-auto pt-24">
-                <h3 className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+              <div className="relative z-10 max-w-lg mt-auto pt-16 sm:pt-24">
+                <h3 className="font-serif text-3xl sm:text-5xl text-ice leading-none">
                   Protect &amp; Restore
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-platinum/90 leading-relaxed">
@@ -83,10 +83,10 @@ export function VisualBento() {
           </SpotlightCard>
 
           {/* Card 2: Crisis Response (Upgraded Relevant Command Visual) */}
-          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none min-h-[380px] sm:min-h-[420px]">
+          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none min-h-[300px] sm:min-h-[420px]">
             <Link
               href="/services/crisis-management/"
-              className="group relative flex flex-col justify-between h-full p-8 sm:p-10"
+              className="group relative flex flex-col justify-between h-full p-6 sm:p-10"
             >
               <ParallaxImage
                 src="/images/crisis-response-editorial.jpg"
@@ -109,8 +109,8 @@ export function VisualBento() {
                 </span>
               </div>
 
-              <div className="relative z-10 mt-auto pt-24">
-                <h3 className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+              <div className="relative z-10 mt-auto pt-16 sm:pt-24">
+                <h3 className="font-serif text-3xl sm:text-5xl text-ice leading-none">
                   Crisis Response
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-platinum/90 leading-relaxed">
@@ -121,7 +121,7 @@ export function VisualBento() {
           </SpotlightCard>
 
           {/* Card 3: Keynote Reach Metrics — 100M / 450+ / 75 */}
-          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none p-8 sm:p-10 min-h-[380px] sm:min-h-[420px]">
+          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none p-6 sm:p-10 min-h-[300px] sm:min-h-[420px]">
             <div className="h-full flex flex-col justify-between gap-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne px-3 py-1 bg-midnight/75 border border-white/[0.12]">
@@ -137,7 +137,7 @@ export function VisualBento() {
               </div>
 
               <div>
-                <p className="font-serif text-7xl sm:text-8xl text-ice leading-none">
+                <p className="font-serif text-6xl sm:text-8xl text-ice leading-none">
                   <CountUp value={100} suffix="M" />
                 </p>
                 <p className="mt-3 text-sm text-silver">
@@ -192,10 +192,10 @@ export function VisualBento() {
           </SpotlightCard>
 
           {/* Card 4: Private Advisory */}
-          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/60 rounded-none min-h-[380px] sm:min-h-[420px]">
+          <SpotlightCard className="lg:col-span-7 border border-charcoal bg-navy/60 rounded-none min-h-[300px] sm:min-h-[420px]">
             <Link
               href="/services/private-advisory/"
-              className="group relative flex flex-col justify-between h-full p-8 sm:p-10"
+              className="group relative flex flex-col justify-between h-full p-6 sm:p-10"
             >
               <ParallaxImage
                 src="/images/dubai-obsidian-reflection.jpg"
@@ -218,8 +218,8 @@ export function VisualBento() {
                 </span>
               </div>
 
-              <div className="relative z-10 max-w-lg mt-auto pt-24">
-                <h3 className="font-serif text-4xl sm:text-5xl text-ice leading-none">
+              <div className="relative z-10 max-w-lg mt-auto pt-16 sm:pt-24">
+                <h3 className="font-serif text-3xl sm:text-5xl text-ice leading-none">
                   Private Advisory
                 </h3>
                 <p className="mt-3 text-sm sm:text-base text-platinum/90 leading-relaxed">
@@ -231,13 +231,13 @@ export function VisualBento() {
         </div>
 
         {/* Regional Editorial Press Strip */}
-        <div className="mt-5 border border-charcoal bg-navy/45 px-6 sm:px-8 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mt-5 border border-charcoal bg-navy/45 px-5 sm:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2">
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-champagne">
               Regional Media
             </span>
             {REGIONAL_PUBLICATIONS.map((pub) => (
-              <span key={pub} className="font-serif text-xl text-ice">
+              <span key={pub} className="font-serif text-lg sm:text-xl text-ice">
                 {pub}
               </span>
             ))}

@@ -58,7 +58,7 @@ export function Header() {
         }`}
       >
         <Container wide>
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 sm:h-20">
             <Link
               href="/"
               aria-label="Perception — Home"
@@ -84,7 +84,7 @@ export function Header() {
                 width={176}
                 height={59}
                 priority
-                className="h-8 sm:h-9 w-auto"
+                className="h-7 sm:h-9 w-auto"
               />
             </Link>
 
@@ -222,7 +222,7 @@ export function Header() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden p-2 text-ice hover:text-champagne transition-colors"
+                className="lg:hidden w-10 h-10 border border-white/15 hover:border-champagne/70 bg-midnight/50 flex items-center justify-center text-ice hover:text-champagne transition-colors rounded-none"
               >
                 <Menu className="w-6 h-6" />
               </button>

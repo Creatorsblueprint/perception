@@ -82,7 +82,7 @@ export function ScrollManifesto() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[165vh] bg-navy border-t border-charcoal"
+      className="relative h-[135vh] sm:h-[165vh] bg-navy border-t border-charcoal"
     >
       <div className="sticky top-0 h-[100svh] flex items-center py-20 overflow-hidden">
         <div
@@ -92,7 +92,7 @@ export function ScrollManifesto() {
 
         <Container className="relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <Eyebrow className="mb-10 !text-champagne/90">
+            <Eyebrow className="mb-7 sm:mb-10 !text-champagne/90">
               {statement.eyebrow}
             </Eyebrow>
 
@@ -100,7 +100,7 @@ export function ScrollManifesto() {
               {linesWithWords.map((words, lineIdx) => (
                 <p
                   key={lineIdx}
-                  className="font-serif text-3xl sm:text-5xl lg:text-[64px] leading-[1.06]"
+                  className="font-serif text-[1.85rem] sm:text-5xl lg:text-[64px] leading-[1.12] sm:leading-[1.06]"
                 >
                   {words.map((word, wordIdx) => {
                     const idx = runningIndex++;
@@ -125,7 +125,7 @@ export function ScrollManifesto() {
             <motion.div
               aria-hidden="true"
               style={{ scaleX: lineScale }}
-              className="max-w-xs mx-auto my-10 h-px bg-champagne origin-left will-change-transform"
+              className="max-w-xs mx-auto my-7 sm:my-10 h-px bg-champagne origin-left will-change-transform"
             />
 
             <motion.p

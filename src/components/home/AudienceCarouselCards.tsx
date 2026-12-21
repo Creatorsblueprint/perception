@@ -31,7 +31,7 @@ export function AudienceCarouselCards() {
   }
 
   return (
-    <div className="pb-20 mb-20 border-b border-sand">
+    <div className="pb-14 mb-14 sm:pb-20 sm:mb-20 border-b border-sand">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <Eyebrow tone="light" className="mb-3">
@@ -82,7 +82,7 @@ export function AudienceCarouselCards() {
           <Link
             key={aud.id}
             href={`/who-we-support/#${aud.id}`}
-            className="group snap-start shrink-0 w-[285px] sm:w-[325px] lg:w-[345px] border border-sand hover:border-ink/70 bg-midnight rounded-none overflow-hidden flex flex-col justify-between transition-colors duration-300 relative aspect-[4/5]"
+            className="group snap-start shrink-0 w-[80vw] max-w-[320px] sm:w-[325px] lg:w-[345px] border border-sand hover:border-ink/70 bg-midnight rounded-none overflow-hidden flex flex-col justify-between transition-colors duration-300 relative aspect-[4/5]"
           >
             <Image
               src={AUDIENCE_IMAGES[aud.id] ?? "/images/dubai-architecture-editorial.jpg"}
@@ -96,7 +96,7 @@ export function AudienceCarouselCards() {
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight via-midnight/45 to-midnight/20 group-hover:via-midnight/35 transition-colors duration-300"
             />
 
-            <div className="relative z-10 p-5 flex items-center justify-between">
+            <div className="relative z-10 p-4 sm:p-5 flex items-center justify-between">
               <span className="font-mono text-[10px] tracking-[0.14em] text-champagne bg-midnight/75 border border-white/[0.12] px-2.5 py-1">
                 {aud.index}
               </span>
@@ -105,8 +105,8 @@ export function AudienceCarouselCards() {
               </span>
             </div>
 
-            <div className="relative z-10 p-6 mt-auto">
-              <h3 className="font-serif text-3xl text-ice leading-tight">
+            <div className="relative z-10 p-5 sm:p-6 mt-auto">
+              <h3 className="font-serif text-2xl sm:text-3xl text-ice leading-tight">
                 {aud.title}
               </h3>
               <p className="mt-2.5 text-sm text-platinum/90 leading-relaxed">
