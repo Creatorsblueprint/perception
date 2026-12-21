@@ -90,10 +90,18 @@
 @layer utilities {
   .text-hero {
     font-family: var(--font-serif);
-    font-size: clamp(3.5rem, 8.4vw, 8.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.025em;
+    font-size: clamp(4.85rem, 21.8vw, 6.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
     font-weight: 400;
+  }
+
+  @media (min-width: 640px) {
+    .text-hero {
+      font-size: clamp(4.75rem, 8.2vw, 8.25rem);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+    }
   }
 
   .text-display {
@@ -139,12 +147,10 @@
 
   .hairline-sheen {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      rgba(197, 160, 89, 0) 0%,
-      rgba(197, 160, 89, 0.45) 50%,
-      rgba(197, 160, 89, 0) 100%
-    );
+    background: linear-gradient(90deg,
+        rgba(197, 160, 89, 0) 0%,
+        rgba(197, 160, 89, 0.45) 50%,
+        rgba(197, 160, 89, 0) 100%);
   }
 
   .no-scrollbar {

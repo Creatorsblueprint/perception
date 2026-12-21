@@ -108,15 +108,15 @@ export function ModernArchitecturalHero() {
       </motion.div>
 
       {/* Main Architectural Grid Stage */}
-      <div className="relative z-10 flex-1 flex items-center py-10 sm:py-20 lg:py-24">
+      <div className="relative z-10 flex-1 flex items-center py-12 sm:py-14 lg:py-8 xl:py-10">
         <Container wide className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Column: Crisp Editorial Headline & Sharp CTAs */}
             <motion.div
               style={reduceMotion ? undefined : { y: textY }}
-              className="lg:col-span-7 will-change-transform"
+              className="lg:col-span-7 text-center lg:text-left will-change-transform"
             >
-              <Eyebrow className="mb-4 sm:mb-7 !text-champagne/90">
+              <Eyebrow className="mb-7 lg:mb-5 !text-champagne/90">
                 {SITE.subtitle} · Dubai
               </Eyebrow>
 
@@ -131,7 +131,7 @@ export function ModernArchitecturalHero() {
                     Own Your
                   </motion.span>
                 </span>
-                <span className="block overflow-hidden pb-2">
+                <span className="block overflow-hidden pb-2 px-1 -mx-1">
                   <motion.span
                     className="block"
                     initial={reduceMotion ? false : { y: "105%", opacity: 0 }}
@@ -155,7 +155,7 @@ export function ModernArchitecturalHero() {
                   delay: 0.25,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-5 sm:mt-8 text-base sm:text-lg text-platinum/90 max-w-xl leading-relaxed font-light"
+                className="mt-8 lg:mt-6 mx-auto lg:mx-0 text-[17px] sm:text-lg text-platinum/90 max-w-xl leading-[1.65] sm:leading-relaxed font-light"
               >
                 Discreet reputation protection, crisis response, and strategic
                 influence for names that carry weight.
@@ -169,7 +169,7 @@ export function ModernArchitecturalHero() {
                   delay: 0.36,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4"
+                className="mt-10 lg:mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-center lg:justify-start gap-3.5 sm:gap-4"
               >
                 <Button href="/contact/" icon="arrow-up-right">
                   Book Private Consultation
@@ -188,7 +188,7 @@ export function ModernArchitecturalHero() {
             </motion.div>
 
             {/* Right Architectural Pane: Subtle Cursor-Shifting Reticle + Option A Redacted Brief Cards */}
-            <div className="hidden lg:block lg:col-span-5 relative h-[430px]">
+            <div className="hidden lg:block lg:col-span-5 relative h-[370px] xl:h-[410px]">
               {/* Subtle Concentric Target Reticle (5-10% opacity) */}
               <motion.div
                 aria-hidden="true"
@@ -208,7 +208,7 @@ export function ModernArchitecturalHero() {
                 initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute top-6 right-0 w-[290px] bg-midnight/65 backdrop-blur-md border border-white/[0.1] p-5 will-change-transform"
+                className="absolute top-2 xl:top-5 right-0 w-[290px] bg-midnight/65 backdrop-blur-md border border-white/[0.1] p-5 will-change-transform"
               >
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.08]">
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-champagne">
@@ -234,7 +234,7 @@ export function ModernArchitecturalHero() {
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.95, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-8 left-4 w-[300px] bg-navy/70 backdrop-blur-md border border-white/[0.1] p-5 will-change-transform"
+                className="absolute bottom-2 xl:bottom-6 left-4 w-[300px] bg-navy/70 backdrop-blur-md border border-white/[0.1] p-5 will-change-transform"
               >
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.08]">
                   <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-silver">
@@ -261,8 +261,8 @@ export function ModernArchitecturalHero() {
       {/* Bottom Architectural Status Strip */}
       <div className="relative z-10 border-t border-white/[0.08] bg-midnight/60 backdrop-blur-sm">
         <Container wide>
-          <div className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-silver">
-            <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2">
+          <div className="py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-silver">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 sm:gap-x-6 gap-y-2">
               <span className="text-ice">24/7 Rapid Response</span>
               <span className="text-steel" aria-hidden="true">
                 ·
