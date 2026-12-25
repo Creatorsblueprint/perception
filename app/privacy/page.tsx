@@ -4,6 +4,7 @@ import { PRIVACY_CONTENT } from "@/src/content/legal";
 import { Container } from "@/src/components/layout/Container";
 import { Breadcrumbs } from "@/src/components/layout/Breadcrumbs";
 import { Eyebrow } from "@/src/components/ui/Eyebrow";
+import { LegalSections } from "@/src/components/sections/LegalSections";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -27,7 +28,9 @@ export default function PrivacyPage() {
           ]}
         />
         <div className="max-w-3xl">
-          <Eyebrow className="mb-4 !text-champagne/90">{PRIVACY_CONTENT.eyebrow}</Eyebrow>
+          <Eyebrow className="mb-4 !text-champagne/90">
+            {PRIVACY_CONTENT.eyebrow}
+          </Eyebrow>
           <h1 className="text-display text-ice">{PRIVACY_CONTENT.title}</h1>
           <p className="mt-4 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-silver">
             Last Updated: {PRIVACY_CONTENT.lastUpdated}
@@ -36,18 +39,10 @@ export default function PrivacyPage() {
             {PRIVACY_CONTENT.intro}
           </p>
 
-          <div className="mt-10 sm:mt-12 space-y-8 sm:space-y-10 border-t border-charcoal pt-8 sm:pt-10">
-            {PRIVACY_CONTENT.sections.map((section) => (
-              <div key={section.heading} className="space-y-3">
-                <h2 className="font-serif text-2xl sm:text-3xl text-ice">
-                  {section.heading}
-                </h2>
-                <p className="text-sm sm:text-base text-platinum leading-relaxed">
-                  {section.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <LegalSections
+            sections={PRIVACY_CONTENT.sections}
+            idPrefix="privacy"
+          />
         </div>
       </Container>
     </section>

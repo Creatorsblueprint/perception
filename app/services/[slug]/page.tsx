@@ -253,10 +253,13 @@ export default async function ServiceDetailPage({
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
                 <Eyebrow className="mb-4 !text-champagne/90">Who Needs This</Eyebrow>
-                <h2 className="text-section text-ice mb-6">Ideal Profiles</h2>
-                <ul className="divide-y divide-charcoal border-t border-b border-charcoal">
+                <h2 className="text-section text-ice mb-5 sm:mb-6">Ideal Profiles</h2>
+                <ul className="flex flex-wrap gap-2 lg:block lg:divide-y lg:divide-charcoal lg:border-t lg:border-b lg:border-charcoal">
                   {service.audiences.map((aud) => (
-                    <li key={aud} className="py-3.5 sm:py-4 font-serif text-xl sm:text-2xl text-ice">
+                    <li
+                      key={aud}
+                      className="border border-charcoal bg-midnight/50 px-3 py-1.5 text-sm lg:border-0 lg:bg-transparent lg:px-0 lg:py-4 font-serif lg:text-2xl text-ice rounded-none"
+                    >
                       {aud}
                     </li>
                   ))}
@@ -268,15 +271,15 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Deliverables (Warm Alabaster Editorial Band) */}
-      <section className="bg-alabaster text-ink-muted py-16 sm:py-24 lg:py-28 border-b border-sand">
+      <section className="bg-alabaster text-ink-muted py-14 sm:py-24 lg:py-28 border-b border-sand">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <Eyebrow tone="light" className="mb-4">
+              <Eyebrow tone="light" className="mb-3 sm:mb-4">
                 Scope of Execution
               </Eyebrow>
               <h2 className="text-section text-ink">What We Deliver</h2>
-              <p className="mt-4 text-sm text-ink-muted leading-relaxed">
+              <p className="mt-3 sm:mt-4 text-sm text-ink-muted leading-relaxed">
                 Every mandate is tailored around your exact objectives, legal
                 framework, and privacy requirements.
               </p>
@@ -285,11 +288,11 @@ export default async function ServiceDetailPage({
             <div className="lg:col-span-8">
               <ul className="divide-y divide-sand border-t border-b border-sand">
                 {service.deliverables.map((item, idx) => (
-                  <li key={item} className="py-5 flex items-baseline gap-5">
+                  <li key={item} className="py-3.5 sm:py-5 flex items-baseline gap-4 sm:gap-5">
                     <span className="font-mono text-xs text-ink-subtle">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-serif text-2xl sm:text-[26px] text-ink">
+                    <span className="font-serif text-lg sm:text-[26px] text-ink">
                       {item}
                     </span>
                   </li>
@@ -301,17 +304,17 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Approach + What to Expect */}
-      <section className="bg-navy py-16 sm:py-24 lg:py-28 border-b border-charcoal">
+      <section className="bg-navy py-14 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-5">
               <Eyebrow className="mb-4 !text-champagne/90">Framework Alignment</Eyebrow>
-              <h2 className="text-section text-ice mb-6">Our Approach</h2>
-              <div className="space-y-3">
+              <h2 className="text-section text-ice mb-5 sm:mb-6">Our Approach</h2>
+              <div className="flex flex-wrap gap-2 lg:block lg:space-y-3">
                 {service.frameworkSteps.map((step) => (
                   <div
                     key={step}
-                    className="border border-charcoal bg-midnight/60 px-5 py-4 font-mono text-xs uppercase tracking-[0.14em] text-ice rounded-none"
+                    className="border border-charcoal bg-midnight/60 px-3.5 py-2.5 lg:px-5 lg:py-4 font-mono text-[11px] lg:text-xs uppercase tracking-[0.12em] lg:tracking-[0.14em] text-ice rounded-none"
                   >
                     {step}
                   </div>
@@ -371,12 +374,12 @@ export default async function ServiceDetailPage({
             <h2 className="font-serif text-2xl sm:text-3xl text-ice mb-6 sm:mb-8">
               Related Capabilities
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 md:pb-0 md:grid md:grid-cols-2 md:gap-6">
               {relatedServices.map((rel) => (
                 <Link
                   key={rel.slug}
                   href={`/services/${rel.slug}/`}
-                  className="group border border-charcoal hover:border-champagne/60 bg-midnight/60 p-6 sm:p-8 transition-colors flex flex-col justify-between rounded-none"
+                  className="group w-[82vw] max-w-[310px] md:w-auto shrink-0 snap-start border border-charcoal hover:border-champagne/60 bg-midnight/60 p-6 sm:p-8 transition-colors flex flex-col justify-between rounded-none"
                 >
                   <div>
                     <span className="font-mono text-xs text-champagne/85">

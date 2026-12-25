@@ -43,20 +43,20 @@ export default function ServicesOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-navy/60 py-12 sm:py-16 border-b border-charcoal">
+      <section className="bg-navy/60 py-10 sm:py-16 border-b border-charcoal">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6">
             <figure className="border border-charcoal bg-midnight overflow-hidden">
               <div className="relative aspect-[16/10]">
                 <Image
                   src="/images/editorial-media-studio.jpg"
                   alt="Private executive media and interview studio"
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="50vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="px-5 py-3 border-t border-charcoal font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+              <figcaption className="px-3 sm:px-5 py-2 sm:py-3 border-t border-charcoal font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-silver">
                 Media &amp; Executive Positioning
               </figcaption>
             </figure>
@@ -67,11 +67,11 @@ export default function ServicesOverviewPage() {
                   src="/images/private-advisory-lounge.jpg"
                   alt="Private executive consultation suite in Dubai"
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="50vw"
                   className="object-cover"
                 />
               </div>
-              <figcaption className="px-5 py-3 border-t border-charcoal font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+              <figcaption className="px-3 sm:px-5 py-2 sm:py-3 border-t border-charcoal font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-silver">
                 Confidential Private Advisory
               </figcaption>
             </figure>
@@ -103,17 +103,17 @@ export default function ServicesOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-midnight py-16 sm:py-24 lg:py-28 border-b border-charcoal">
+      <section className="bg-midnight py-14 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
           <Eyebrow className="mb-4 !text-champagne/90">02 — The Ecosystem Map</Eyebrow>
           <h2 className="text-section text-ice mb-8 sm:mb-12">
             Seven Dimensions of Reputation Management.
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 pb-3 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-0 sm:border-t sm:border-l sm:border-charcoal">
             {ECOSYSTEM_DIMENSIONS.map((dim) => (
               <div
                 key={dim.name}
-                className="border-r border-b border-charcoal p-5 sm:p-7 flex flex-col justify-between bg-navy/30"
+                className="w-[78vw] max-w-[290px] sm:w-auto shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-navy/30"
               >
                 <div>
                   <span className="font-mono text-xs text-champagne/85">
@@ -137,7 +137,7 @@ export default function ServicesOverviewPage() {
                 </div>
               </div>
             ))}
-            <div className="border-r border-b border-charcoal p-5 sm:p-7 flex flex-col justify-between bg-slate/20">
+            <div className="w-[78vw] max-w-[290px] sm:w-auto shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-slate/20">
               <div>
                 <span className="font-mono text-xs text-champagne/85">DISCREET</span>
                 <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
@@ -155,6 +155,9 @@ export default function ServicesOverviewPage() {
               </div>
             </div>
           </div>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-silver sm:hidden">
+            Swipe to explore all 7 dimensions →
+          </p>
         </Container>
       </section>
 

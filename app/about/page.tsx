@@ -52,22 +52,22 @@ export default function AboutPage() {
       </section>
 
       {/* Sticky Narrative (Warm Alabaster Editorial Band) */}
-      <section className="bg-alabaster text-ink-muted py-16 sm:py-24 lg:py-32 border-b border-sand">
+      <section className="bg-alabaster text-ink-muted py-14 sm:py-24 lg:py-32 border-b border-sand">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
-              <Eyebrow tone="light" className="mb-4">
+              <Eyebrow tone="light" className="mb-3 sm:mb-4">
                 Practice Overview
               </Eyebrow>
               <h2 className="text-section text-ink">
                 Built for names that carry weight.
               </h2>
-              <p className="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-ink-subtle">
+              <p className="mt-4 sm:mt-5 font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-ink-subtle">
                 {SITE.regionLine}
               </p>
             </div>
 
-            <div className="lg:col-span-8 space-y-8 text-lg text-ink-muted leading-relaxed">
+            <div className="lg:col-span-8 space-y-5 sm:space-y-8 text-base sm:text-lg text-ink-muted leading-relaxed">
               <div className="relative aspect-[16/10] border border-sand overflow-hidden bg-navy">
                 <Image
                   src="/images/dubai-architecture-editorial.jpg"
@@ -86,7 +86,7 @@ export default function AboutPage() {
       </section>
 
       {/* What We Can Do + Lawful Approach */}
-      <section className="bg-midnight py-16 sm:py-24 lg:py-32 border-b border-charcoal">
+      <section className="bg-midnight py-14 sm:py-24 lg:py-32 border-b border-charcoal">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-6">
@@ -97,7 +97,7 @@ export default function AboutPage() {
                 </h2>
                 <ul className="divide-y divide-charcoal border-t border-b border-charcoal">
                   {whatWeDo.items.map((item, idx) => (
-                    <li key={item} className="py-3.5 sm:py-4 flex items-baseline gap-4">
+                    <li key={item} className="py-3 sm:py-4 flex items-baseline gap-4">
                       <span className="font-mono text-xs text-champagne/85">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
@@ -138,28 +138,28 @@ export default function AboutPage() {
       </section>
 
       {/* Full 10-point Private Client Experience */}
-      <section className="bg-navy py-16 sm:py-24 lg:py-32">
+      <section className="bg-navy py-14 sm:py-24 lg:py-32">
         <Container>
-          <Reveal className="max-w-3xl mb-10 sm:mb-14">
-            <Eyebrow className="mb-4 !text-champagne/90">{privateClientExperience.eyebrow}</Eyebrow>
+          <Reveal className="max-w-3xl mb-8 sm:mb-14">
+            <Eyebrow className="mb-3 sm:mb-4 !text-champagne/90">{privateClientExperience.eyebrow}</Eyebrow>
             <h2 className="text-section text-ice">
               {privateClientExperience.headline}
             </h2>
-            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-platinum leading-relaxed">
+            <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-platinum leading-relaxed">
               {privateClientExperience.intro}
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-charcoal">
+          <div className="grid grid-cols-2 border-t border-l border-charcoal">
             {privateClientExperience.items.map((item, idx) => (
               <div
                 key={item}
-                className="border-r border-b border-charcoal p-5 sm:p-8 flex items-baseline gap-4 bg-midnight/40"
+                className="border-r border-b border-charcoal p-3.5 sm:p-8 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4 bg-midnight/40"
               >
-                <span className="font-mono text-xs text-champagne/85">
+                <span className="font-mono text-[10px] sm:text-xs text-champagne/85">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="font-serif text-xl sm:text-2xl text-ice">{item}</span>
+                <span className="font-serif text-base sm:text-2xl leading-snug text-ice">{item}</span>
               </div>
             ))}
           </div>

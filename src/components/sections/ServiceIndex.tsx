@@ -20,7 +20,7 @@ export function ServiceIndex({ rows }: ServiceIndexProps) {
         <Link
           key={`${row.index}-${row.title}`}
           href={row.href}
-          className="group block border-t border-charcoal hover:border-champagne/60 transition-colors duration-300 py-5 sm:py-8"
+          className="group block border-t border-charcoal hover:border-champagne/60 transition-colors duration-300 py-4 sm:py-8"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-center">
             <div className="md:col-span-2 flex items-center justify-between md:justify-start gap-3">
@@ -46,7 +46,7 @@ export function ServiceIndex({ rows }: ServiceIndexProps) {
             </div>
 
             <div className="md:col-span-5">
-              <p className="text-sm sm:text-base text-platinum/90 leading-relaxed">
+              <p className="text-sm sm:text-base text-platinum/90 leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {row.description}
               </p>
             </div>
