@@ -379,7 +379,7 @@ export default async function ServiceDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/services/${rel.slug}/`}
-                  className="group w-[82vw] max-w-[310px] md:w-auto shrink-0 snap-start border border-charcoal hover:border-champagne/60 bg-midnight/60 p-6 sm:p-8 transition-colors flex flex-col justify-between rounded-none"
+                  className="group w-[82vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start border border-charcoal hover:border-champagne/60 bg-midnight/60 p-6 sm:p-8 transition-colors flex flex-col justify-between rounded-none"
                 >
                   <div>
                     <span className="font-mono text-xs text-champagne/85">

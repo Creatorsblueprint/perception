@@ -113,7 +113,7 @@ export default function ServicesOverviewPage() {
             {ECOSYSTEM_DIMENSIONS.map((dim) => (
               <div
                 key={dim.name}
-                className="w-[78vw] max-w-[290px] sm:w-auto shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-navy/30"
+                className="w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-navy/30"
               >
                 <div>
                   <span className="font-mono text-xs text-champagne/85">
@@ -137,7 +137,7 @@ export default function ServicesOverviewPage() {
                 </div>
               </div>
             ))}
-            <div className="w-[78vw] max-w-[290px] sm:w-auto shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-slate/20">
+            <div className="w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none shrink-0 snap-start border border-charcoal sm:border-t-0 sm:border-l-0 p-5 sm:p-7 flex flex-col justify-between bg-slate/20">
               <div>
                 <span className="font-mono text-xs text-champagne/85">DISCREET</span>
                 <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
