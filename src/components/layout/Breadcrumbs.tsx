@@ -26,8 +26,8 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <nav aria-label="Breadcrumb" className="mb-8">
-        <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+      <nav aria-label="Breadcrumb" className="mb-5 sm:mb-8">
+        <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-silver">
           {items.map((item, idx) => {
             const isLast = idx === items.length - 1;
             return (
@@ -38,7 +38,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                     {item.label}
                   </span>
                 ) : (
-                  <Link href={item.href} className="hover:text-ice transition-colors">
+                  <Link href={item.href} className="hover:text-champagne transition-colors">
                     {item.label}
                   </Link>
                 )}

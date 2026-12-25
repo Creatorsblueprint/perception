@@ -16,7 +16,7 @@ export function ScenarioTabs() {
       <div
         role="tablist"
         aria-label="Strategy scenarios"
-        className="flex flex-wrap border-b border-charcoal gap-2 sm:gap-0"
+        className="flex overflow-x-auto no-scrollbar border-b border-charcoal"
       >
         {STRATEGY_SCENARIOS.map((scenario, idx) => {
           const selected = scenario.id === current.id;
@@ -27,13 +27,17 @@ export function ScenarioTabs() {
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveId(scenario.id)}
-              className={`px-5 py-4 font-mono text-xs uppercase tracking-[0.14em] border-b-2 transition-colors text-left ${
+              className={`shrink-0 px-4 sm:px-5 py-3.5 sm:py-4 font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] border-b-2 transition-colors text-left rounded-none whitespace-nowrap ${
                 selected
-                  ? "border-ice text-ice bg-slate/30"
+                  ? "border-champagne text-ice bg-navy/80"
                   : "border-transparent text-silver hover:text-ice"
               }`}
             >
-              <span className="mr-2 opacity-60">0{idx + 1}</span>
+              <span
+                className={`mr-2 ${selected ? "text-champagne" : "opacity-60"}`}
+              >
+                0{idx + 1}
+              </span>
               {scenario.label}
             </button>
           );
@@ -42,14 +46,14 @@ export function ScenarioTabs() {
 
       <div
         role="tabpanel"
-        className="border border-t-0 border-charcoal bg-navy/60 p-8 sm:p-12"
+        className="border border-t-0 border-charcoal bg-navy/60 p-5 sm:p-10 lg:p-12 rounded-none"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-silver mb-3">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-champagne mb-3">
               Illustrative Roadmap
             </p>
-            <h3 className="font-serif text-3xl sm:text-4xl text-ice leading-tight">
+            <h3 className="font-serif text-2xl sm:text-4xl text-ice leading-tight">
               {current.title}
             </h3>
           </div>
@@ -61,18 +65,18 @@ export function ScenarioTabs() {
                   key={point}
                   className="flex items-baseline gap-4 pb-4 border-b border-charcoal/70 last:border-b-0 last:pb-0"
                 >
-                  <span className="font-mono text-xs text-silver">
+                  <span className="font-mono text-xs text-champagne/85 shrink-0">
                     0{idx + 1}
                   </span>
-                  <span className="text-base sm:text-lg text-platinum">
+                  <span className="text-sm sm:text-lg text-platinum leading-relaxed">
                     {point}
                   </span>
                 </li>
               ))}
             </ul>
 
-            <div className="pt-4 border-t border-charcoal flex flex-wrap items-center gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-silver">
+            <div className="pt-4 border-t border-charcoal flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-silver mr-1">
                 Relevant Dimensions:
               </span>
               {current.recommendedServices.map((slug) => {
@@ -82,7 +86,7 @@ export function ScenarioTabs() {
                   <Link
                     key={slug}
                     href={`/services/${slug}/`}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.1em] text-ice border border-charcoal px-3 py-1.5 hover:border-silver transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.1em] text-ice border border-white/15 px-3 py-1.5 hover:border-champagne hover:text-champagne-light transition-colors rounded-none"
                   >
                     <span>{service.title}</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />

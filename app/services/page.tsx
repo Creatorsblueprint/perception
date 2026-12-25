@@ -19,19 +19,23 @@ export const metadata: Metadata = buildPageMetadata({
 export default function ServicesOverviewPage() {
   return (
     <>
-      <section className="pt-32 sm:pt-40 pb-20 sm:pb-24 bg-midnight border-b border-charcoal">
-        <Container>
+      <section className="relative overflow-hidden pt-24 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 bg-midnight border-b border-charcoal">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 w-[640px] h-[460px] bg-[radial-gradient(circle_at_top_right,_rgba(197,160,89,0.1)_0%,_rgba(4,22,40,0)_65%)]"
+        />
+        <Container className="relative z-10">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
               { label: "Services", href: "/services/" },
             ]}
           />
-          <Eyebrow className="mb-5">Advisory Capabilities</Eyebrow>
+          <Eyebrow className="mb-4 sm:mb-5 !text-champagne/90">Advisory Capabilities</Eyebrow>
           <h1 className="text-display text-ice max-w-4xl">
             Every Reputation. A Different Strategy.
           </h1>
-          <p className="mt-6 text-lg text-platinum max-w-2xl leading-relaxed">
+          <p className="mt-5 sm:mt-6 text-base sm:text-lg text-platinum max-w-2xl leading-relaxed">
             Our work spans seven specialised practices designed to safeguard,
             restore, and elevate public standing—individually or as an integrated
             private mandate.
@@ -39,7 +43,7 @@ export default function ServicesOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-navy/60 py-14 sm:py-16 border-b border-charcoal">
+      <section className="bg-navy/60 py-12 sm:py-16 border-b border-charcoal">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <figure className="border border-charcoal bg-midnight overflow-hidden">
@@ -75,15 +79,15 @@ export default function ServicesOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-navy py-20 sm:py-28 border-b border-charcoal">
+      <section className="bg-navy py-16 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
             <div>
-              <Eyebrow className="mb-3">01 — Advisory Index</Eyebrow>
+              <Eyebrow className="mb-3 !text-champagne/90">01 — Advisory Index</Eyebrow>
               <h2 className="text-section text-ice">Seven Practice Areas</h2>
             </div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-silver">
-              Select a discipline for full scope & FAQs
+            <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-silver">
+              Select a discipline for full scope &amp; FAQs
             </p>
           </div>
 
@@ -99,20 +103,20 @@ export default function ServicesOverviewPage() {
         </Container>
       </section>
 
-      <section className="bg-midnight py-20 sm:py-28 border-b border-charcoal">
+      <section className="bg-midnight py-16 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
-          <Eyebrow className="mb-4">02 — The Ecosystem Map</Eyebrow>
-          <h2 className="text-section text-ice mb-12">
+          <Eyebrow className="mb-4 !text-champagne/90">02 — The Ecosystem Map</Eyebrow>
+          <h2 className="text-section text-ice mb-8 sm:mb-12">
             Seven Dimensions of Reputation Management.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
             {ECOSYSTEM_DIMENSIONS.map((dim) => (
               <div
                 key={dim.name}
-                className="border-r border-b border-charcoal p-7 flex flex-col justify-between bg-navy/30"
+                className="border-r border-b border-charcoal p-5 sm:p-7 flex flex-col justify-between bg-navy/30"
               >
                 <div>
-                  <span className="font-mono text-xs text-silver">
+                  <span className="font-mono text-xs text-champagne/85">
                     {dim.index}
                   </span>
                   <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
@@ -126,15 +130,16 @@ export default function ServicesOverviewPage() {
                   <Button
                     href={`/services/${dim.serviceSlug}/`}
                     variant="ghost"
+                    icon="arrow-up-right"
                   >
                     View Practice
                   </Button>
                 </div>
               </div>
             ))}
-            <div className="border-r border-b border-charcoal p-7 flex flex-col justify-between bg-slate/20">
+            <div className="border-r border-b border-charcoal p-5 sm:p-7 flex flex-col justify-between bg-slate/20">
               <div>
-                <span className="font-mono text-xs text-silver">DISCREET</span>
+                <span className="font-mono text-xs text-champagne/85">DISCREET</span>
                 <h3 className="font-serif text-2xl text-ice mt-3 mb-2">
                   Not sure where to begin?
                 </h3>
@@ -144,7 +149,7 @@ export default function ServicesOverviewPage() {
                 </p>
               </div>
               <div className="mt-6">
-                <Button href="/contact/" variant="ghost">
+                <Button href="/contact/" variant="ghost" icon="arrow-up-right">
                   Speak With Us
                 </Button>
               </div>

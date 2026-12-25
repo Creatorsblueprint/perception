@@ -60,8 +60,12 @@ export default async function ServiceDetailPage({
   return (
     <>
       {/* Service Hero */}
-      <section className="pt-32 sm:pt-40 pb-20 sm:pb-24 bg-midnight border-b border-charcoal">
-        <Container>
+      <section className="relative overflow-hidden pt-24 sm:pt-36 lg:pt-40 pb-14 sm:pb-24 bg-midnight border-b border-charcoal">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 w-[640px] h-[460px] bg-[radial-gradient(circle_at_top_right,_rgba(197,160,89,0.1)_0%,_rgba(4,22,40,0)_65%)]"
+        />
+        <Container className="relative z-10">
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
@@ -70,28 +74,32 @@ export default async function ServiceDetailPage({
             ]}
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-8">
-              <Eyebrow className="mb-4">
+              <Eyebrow className="mb-4 !text-champagne/90">
                 {service.index} · {service.ecosystemLabel}
               </Eyebrow>
               <h1 className="text-display text-ice">{service.headline}</h1>
-              <p className="mt-6 text-lg sm:text-xl text-platinum max-w-2xl leading-relaxed">
+              <p className="mt-5 sm:mt-6 text-base sm:text-xl text-platinum max-w-2xl leading-relaxed">
                 {service.intro}
               </p>
             </div>
             <div className="lg:col-span-4 lg:flex lg:justify-end">
-              <Button href={`/contact/?service=${service.slug}`}>
+              <Button
+                href={`/contact/?service=${service.slug}`}
+                icon="arrow-up-right"
+                className="w-full sm:w-auto"
+              >
                 Discuss {service.title}
               </Button>
             </div>
           </div>
 
           {service.slug === "crisis-management" && (
-            <div className="mt-12 border border-silver/50 bg-navy/80 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="mt-10 sm:mt-12 border border-champagne/50 bg-navy/80 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-none">
               <div className="flex items-start sm:items-center gap-3.5">
                 <AlertTriangle
-                  className="w-5 h-5 text-ice shrink-0 mt-0.5 sm:mt-0"
+                  className="w-5 h-5 text-champagne shrink-0 mt-0.5 sm:mt-0"
                   aria-hidden="true"
                 />
                 <p className="text-sm sm:text-base text-ice">
@@ -102,7 +110,8 @@ export default async function ServiceDetailPage({
               <Button
                 href="/contact/?service=crisis-management&urgent=true"
                 variant="secondary"
-                className="shrink-0"
+                icon="arrow-up-right"
+                className="shrink-0 w-full sm:w-auto"
               >
                 Urgent Consultation
               </Button>
@@ -113,7 +122,7 @@ export default async function ServiceDetailPage({
 
       {/* Service-specific visual / editorial bands */}
       {service.slug === "digital-reputation" && (
-        <section className="bg-navy py-16 sm:py-20 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-20 border-b border-charcoal">
           <Container>
             <SearchReputationMock />
           </Container>
@@ -121,23 +130,23 @@ export default async function ServiceDetailPage({
       )}
 
       {service.slug === "creator-network" && (
-        <section className="bg-navy py-16 sm:py-24 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-24 border-b border-charcoal">
           <Container>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-7 grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7 grid grid-cols-2 gap-5 sm:gap-8">
                 {HOME_CONTENT.network.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="border-t border-charcoal pt-6"
+                    className="border-t border-charcoal pt-5 sm:pt-6"
                   >
-                    <p className="font-serif text-4xl sm:text-5xl text-ice">
+                    <p className="font-serif text-3xl sm:text-5xl text-ice">
                       {stat.value !== null ? (
                         <CountUp value={stat.value} suffix={stat.suffix} />
                       ) : (
                         stat.display
                       )}
                     </p>
-                    <p className="mt-2 text-sm text-platinum">{stat.label}</p>
+                    <p className="mt-2 text-xs sm:text-sm text-platinum">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -150,9 +159,9 @@ export default async function ServiceDetailPage({
       )}
 
       {service.slug === "media-communications" && (
-        <section className="bg-navy py-16 sm:py-20 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-20 border-b border-charcoal">
           <Container>
-            <div className="relative aspect-[16/9] max-h-[420px] w-full border border-charcoal overflow-hidden bg-midnight mb-12">
+            <div className="relative aspect-[16/9] max-h-[420px] w-full border border-charcoal overflow-hidden bg-midnight mb-10 sm:mb-12">
               <Image
                 src="/images/editorial-media-studio.jpg"
                 alt="Executive interview and editorial broadcast studio"
@@ -162,17 +171,17 @@ export default async function ServiceDetailPage({
               />
             </div>
 
-            <Eyebrow className="mb-4">Regional Editorial Focus</Eyebrow>
-            <h2 className="font-serif text-3xl text-ice mb-8">
+            <Eyebrow className="mb-4 !text-champagne/90">Regional Editorial Focus</Eyebrow>
+            <h2 className="font-serif text-2xl sm:text-3xl text-ice mb-6 sm:mb-8">
               Potential Regional Media Opportunities
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-charcoal">
               {REGIONAL_PUBLICATIONS.map((pub) => (
                 <div
                   key={pub}
-                  className="border-r border-b border-charcoal p-6 sm:p-8 bg-midnight/50"
+                  className="border-r border-b border-charcoal p-4 sm:p-8 bg-midnight/50"
                 >
-                  <p className="font-serif text-2xl text-ice">{pub}</p>
+                  <p className="font-serif text-lg sm:text-2xl text-ice">{pub}</p>
                 </div>
               ))}
             </div>
@@ -184,7 +193,7 @@ export default async function ServiceDetailPage({
       )}
 
       {service.slug === "private-advisory" && (
-        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-16 border-b border-charcoal">
           <Container>
             <div className="relative aspect-[16/9] max-h-[440px] w-full border border-charcoal overflow-hidden bg-midnight">
               <Image
@@ -201,7 +210,7 @@ export default async function ServiceDetailPage({
 
       {(service.slug === "crisis-management" ||
         service.slug === "protection-restoration") && (
-        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-16 border-b border-charcoal">
           <Container>
             <SentimentTrajectoryChart
               mode={
@@ -215,7 +224,7 @@ export default async function ServiceDetailPage({
       )}
 
       {service.slug === "public-image" && (
-        <section className="bg-navy py-14 sm:py-16 border-b border-charcoal">
+        <section className="bg-navy py-12 sm:py-16 border-b border-charcoal">
           <Container>
             <PositioningMatrixDiagram />
           </Container>
@@ -223,18 +232,18 @@ export default async function ServiceDetailPage({
       )}
 
       {/* Problem + Who Needs It */}
-      <section className="bg-navy/50 py-20 sm:py-28 border-b border-charcoal">
+      <section className="bg-navy/50 py-16 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-6">
               <Reveal>
-                <Eyebrow className="mb-4">The Challenge</Eyebrow>
+                <Eyebrow className="mb-4 !text-champagne/90">The Challenge</Eyebrow>
                 <h2 className="text-section text-ice mb-6">Why It Matters</h2>
                 <p className="text-base sm:text-lg text-platinum leading-relaxed">
                   {service.problem}
                 </p>
                 {service.closingLine && (
-                  <p className="mt-6 font-serif italic text-2xl text-silver">
+                  <p className="mt-6 font-serif italic text-xl sm:text-2xl text-silver">
                     {service.closingLine}
                   </p>
                 )}
@@ -243,11 +252,11 @@ export default async function ServiceDetailPage({
 
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
-                <Eyebrow className="mb-4">Who Needs This</Eyebrow>
+                <Eyebrow className="mb-4 !text-champagne/90">Who Needs This</Eyebrow>
                 <h2 className="text-section text-ice mb-6">Ideal Profiles</h2>
                 <ul className="divide-y divide-charcoal border-t border-b border-charcoal">
                   {service.audiences.map((aud) => (
-                    <li key={aud} className="py-4 font-serif text-2xl text-ice">
+                    <li key={aud} className="py-3.5 sm:py-4 font-serif text-xl sm:text-2xl text-ice">
                       {aud}
                     </li>
                   ))}
@@ -259,7 +268,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Deliverables (Warm Alabaster Editorial Band) */}
-      <section className="bg-alabaster text-ink-muted py-20 sm:py-28 border-b border-sand">
+      <section className="bg-alabaster text-ink-muted py-16 sm:py-24 lg:py-28 border-b border-sand">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
@@ -292,39 +301,39 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Approach + What to Expect */}
-      <section className="bg-navy py-20 sm:py-28 border-b border-charcoal">
+      <section className="bg-navy py-16 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-5">
-              <Eyebrow className="mb-4">Framework Alignment</Eyebrow>
+              <Eyebrow className="mb-4 !text-champagne/90">Framework Alignment</Eyebrow>
               <h2 className="text-section text-ice mb-6">Our Approach</h2>
               <div className="space-y-3">
                 {service.frameworkSteps.map((step) => (
                   <div
                     key={step}
-                    className="border border-charcoal bg-midnight/60 px-5 py-4 font-mono text-xs uppercase tracking-[0.14em] text-ice"
+                    className="border border-charcoal bg-midnight/60 px-5 py-4 font-mono text-xs uppercase tracking-[0.14em] text-ice rounded-none"
                   >
                     {step}
                   </div>
                 ))}
               </div>
               <div className="mt-6">
-                <Button href="/process/" variant="ghost">
+                <Button href="/process/" variant="ghost" icon="arrow-up-right">
                   Explore The 7-Step Framework
                 </Button>
               </div>
             </div>
 
             <div className="lg:col-span-7">
-              <Eyebrow className="mb-4">Private Client Standards</Eyebrow>
+              <Eyebrow className="mb-4 !text-champagne/90">Private Client Standards</Eyebrow>
               <h2 className="text-section text-ice mb-6">What to Expect</h2>
               <ul className="divide-y divide-charcoal border-t border-b border-charcoal">
                 {service.expectations.map((item, idx) => (
-                  <li key={item} className="py-5 flex items-baseline gap-5">
-                    <span className="font-mono text-xs text-silver">
+                  <li key={item} className="py-4 sm:py-5 flex items-baseline gap-4 sm:gap-5">
+                    <span className="font-mono text-xs text-champagne/85 shrink-0">
                       0{idx + 1}
                     </span>
-                    <span className="text-base sm:text-lg text-platinum">
+                    <span className="text-sm sm:text-lg text-platinum">
                       {item}
                     </span>
                   </li>
@@ -336,17 +345,17 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* FAQs */}
-      <section className="bg-midnight py-20 sm:py-28 border-b border-charcoal">
+      <section className="bg-midnight py-16 sm:py-24 lg:py-28 border-b border-charcoal">
         <Container>
           <div className="max-w-4xl">
-            <Eyebrow className="mb-4">Advisory Questions</Eyebrow>
-            <h2 className="text-section text-ice mb-10">
+            <Eyebrow className="mb-4 !text-champagne/90">Advisory Questions</Eyebrow>
+            <h2 className="text-section text-ice mb-8 sm:mb-10">
               Frequently Asked Questions
             </h2>
             <FAQAccordion faqs={service.faqs} idPrefix={service.slug} />
 
             {service.disclaimer && (
-              <p className="mt-8 border-l-2 border-charcoal pl-4 text-xs text-silver leading-relaxed">
+              <p className="mt-8 border-l-2 border-champagne/60 pl-4 text-xs text-silver leading-relaxed">
                 {service.disclaimer}
               </p>
             )}
@@ -356,31 +365,31 @@ export default async function ServiceDetailPage({
 
       {/* Related Services */}
       {relatedServices.length > 0 && (
-        <section className="bg-navy/70 py-16 sm:py-20 border-b border-charcoal">
+        <section className="bg-navy/70 py-14 sm:py-20 border-b border-charcoal">
           <Container>
-            <Eyebrow className="mb-4">Complementary Practices</Eyebrow>
-            <h2 className="font-serif text-3xl text-ice mb-8">
+            <Eyebrow className="mb-4 !text-champagne/90">Complementary Practices</Eyebrow>
+            <h2 className="font-serif text-2xl sm:text-3xl text-ice mb-6 sm:mb-8">
               Related Capabilities
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
               {relatedServices.map((rel) => (
                 <Link
                   key={rel.slug}
                   href={`/services/${rel.slug}/`}
-                  className="group border border-charcoal hover:border-silver/70 bg-midnight/60 p-8 transition-colors flex flex-col justify-between"
+                  className="group border border-charcoal hover:border-champagne/60 bg-midnight/60 p-6 sm:p-8 transition-colors flex flex-col justify-between rounded-none"
                 >
                   <div>
-                    <span className="font-mono text-xs text-silver">
+                    <span className="font-mono text-xs text-champagne/85">
                       {rel.index} · {rel.ecosystemLabel}
                     </span>
-                    <h3 className="font-serif text-3xl text-ice group-hover:text-silver transition-colors mt-3">
+                    <h3 className="font-serif text-2xl sm:text-3xl text-ice group-hover:text-champagne-light transition-colors mt-3">
                       {rel.title}
                     </h3>
                     <p className="mt-3 text-sm text-platinum/90 leading-relaxed">
                       {rel.shortDescription}
                     </p>
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ice">
+                  <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ice group-hover:text-champagne transition-colors">
                     <span>Explore Practice</span>
                     <ArrowRight
                       className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
