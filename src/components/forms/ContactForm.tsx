@@ -8,13 +8,35 @@ import { SERVICES } from "@/src/content/services";
 import { AUDIENCES } from "@/src/content/audiences";
 import { Button } from "@/src/components/ui/Button";
 import { SpotlightCard } from "@/src/components/ui/SpotlightCard";
+import { CustomSelect } from "@/src/components/ui/CustomSelect";
 
 interface FormErrors {
   name?: string;
   email?: string;
+  phone?: string;
   message?: string;
   consent?: string;
 }
+
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+
+const AUDIENCE_OPTIONS = [
+  { value: "", label: "Select profile (optional)" },
+  ...AUDIENCES.map((item) => ({
+    value: item.title,
+    label: item.title,
+  })),
+];
+
+const SERVICE_OPTIONS = [
+  { value: "", label: "General Advisory" },
+  ...SERVICES.map((item) => ({
+    value: item.slug,
+    label: item.title,
+    meta: item.index,
+  })),
+];
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -60,12 +82,15 @@ export function ContactForm() {
     if (!name.trim()) next.name = "Please enter your name or preferred alias.";
     if (!email.trim()) {
       next.email = "Please enter an email address.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    } else if (!EMAIL_REGEX.test(email.trim())) {
       next.email = "Please enter a valid email address.";
+    }
+    if (phone && (phone.length < 7 || phone.length > 15)) {
+      next.phone = "Please enter a valid numeric phone number (7–15 digits).";
     }
     if (!message.trim() || message.trim().length < 10) {
       next.message =
-        "Please provide a brief summary of how we can assist (at least 10 characters).";
+        "Please provide a brief summary (at least 10 characters).";
     }
     if (!consent) {
       next.consent =
@@ -93,7 +118,7 @@ export function ContactForm() {
     const bodyLines = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,
-      `Phone: ${phone.trim() || "Not provided"}`,
+      `Phone: ${phone || "Not provided"}`,
       `Profile: ${selectedAudience}`,
       `Area of Interest: ${selectedServiceTitle}`,
       `Urgent Situation: ${urgent ? "Yes" : "No"}`,
@@ -135,26 +160,25 @@ export function ContactForm() {
   }
 
   return (
-    <SpotlightCard className="border border-charcoal border-t-2 border-t-champagne/80 bg-navy/70 rounded-none p-6 sm:p-10 lg:p-11">
+    <SpotlightCard className="border border-charcoal border-t-2 border-t-champagne/80 bg-navy/70 rounded-none p-5 sm:p-8 !overflow-visible">
       {composedPayload ? (
-        <div className="space-y-6" role="status" aria-live="polite">
+        <div className="space-y-5" role="status" aria-live="polite">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-champagne">
             Email Client Prompted
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-ice">
+          <h2 className="font-serif text-3xl text-ice">
             Complete Your Dispatch to {SITE.email}
           </h2>
-          <p className="text-base text-platinum leading-relaxed">
-            Your inquiry has been formatted and handed to your device&apos;s
-            email application. Please press Send in your email client to
-            transmit your message directly to our advisory desk.
+          <p className="text-sm sm:text-base text-platinum leading-relaxed">
+            Your inquiry is formatted and handed to your email app. Press Send
+            to transmit it directly to our advisory desk.
           </p>
 
-          <div className="border border-charcoal bg-midnight/80 p-5 text-xs font-mono text-platinum/90 whitespace-pre-wrap leading-relaxed break-words">
+          <div className="border border-charcoal bg-midnight/80 p-4 text-xs font-mono text-platinum/90 whitespace-pre-wrap leading-relaxed break-words">
             {`To: ${SITE.email}\nSubject: ${composedPayload.subject}\n\n${composedPayload.body}`}
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-1">
             <Button
               href={composedPayload.mailtoHref}
               external
@@ -171,21 +195,21 @@ export function ContactForm() {
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-champagne" aria-hidden="true" />
-                  <span>Copied to Clipboard</span>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>Copy Inquiry Details</span>
+                  <span>Copy Details</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="pt-4 border-t border-charcoal flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-charcoal flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs text-silver flex items-center gap-2">
               <Mail className="w-3.5 h-3.5 text-champagne" aria-hidden="true" />
-              Direct email: {SITE.email}
+              {SITE.email}
             </span>
             <button
               type="button"
@@ -197,7 +221,7 @@ export function ContactForm() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-7">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
           {/* Honeypot */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor="company-website">Website</label>
@@ -211,117 +235,51 @@ export function ContactForm() {
             />
           </div>
 
-          {/* 2-Mode Architectural Switcher */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Inquiry priority">
+          {/* Compact 2-Column Segmented Mode Switcher */}
+          <div
+            className="grid grid-cols-2 border border-white/[0.12] bg-midnight/40"
+            role="group"
+            aria-label="Inquiry priority"
+          >
             <button
               type="button"
               aria-pressed={!urgent}
               onClick={() => selectMode("standard")}
-              className={`p-4 border text-left transition-colors rounded-none ${
+              className={`py-2.5 px-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors rounded-none text-center ${
                 !urgent
-                  ? "border-champagne bg-midnight text-ice"
-                  : "border-white/10 bg-midnight/40 text-silver hover:border-white/25 hover:text-ice"
+                  ? "bg-midnight text-ice border-b-2 border-champagne"
+                  : "text-silver hover:text-ice border-b-2 border-transparent"
               }`}
             >
-              <span
-                className={`block font-mono text-[10px] uppercase tracking-[0.14em] ${
-                  !urgent ? "text-champagne" : "text-silver"
-                }`}
-              >
-                01 · Standard
-              </span>
-              <span className="block font-serif text-xl mt-1">
-                Private Consultation
-              </span>
+              Private Inquiry
             </button>
-
             <button
               type="button"
               aria-pressed={urgent}
               onClick={() => selectMode("urgent")}
-              className={`p-4 border text-left transition-colors rounded-none ${
+              className={`py-2.5 px-3 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors rounded-none inline-flex items-center justify-center gap-1.5 border-l border-white/[0.1] ${
                 urgent
-                  ? "border-champagne bg-midnight text-ice"
-                  : "border-white/10 bg-midnight/40 text-silver hover:border-white/25 hover:text-ice"
+                  ? "bg-midnight text-champagne-light border-b-2 border-champagne"
+                  : "text-silver hover:text-ice border-b-2 border-transparent"
               }`}
             >
-              <span
-                className={`flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                  urgent ? "text-champagne" : "text-silver"
-                }`}
-              >
-                <AlertTriangle className="w-3 h-3" aria-hidden="true" />
-                <span>02 · Priority</span>
-              </span>
-              <span className="block font-serif text-xl mt-1">
-                Urgent Crisis Desk
-              </span>
+              <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>Urgent Crisis</span>
             </button>
           </div>
 
           {urgent && (
-            <div className="border border-champagne/40 bg-champagne/[0.06] px-4 py-3 flex items-start gap-3">
-              <AlertTriangle
-                className="w-4 h-4 text-champagne shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <p className="text-xs sm:text-sm text-ice leading-relaxed">
-                Marked as <strong className="font-medium text-champagne-light">time-sensitive</strong>. Your subject line will be prefixed with <span className="font-mono text-[11px]">[URGENT]</span> for immediate senior triage.
-              </p>
-            </div>
+            <p className="text-xs text-champagne-light bg-champagne/[0.06] border border-champagne/35 px-3 py-2 font-mono">
+              [URGENT] prefix added for priority senior triage.
+            </p>
           )}
 
-          {/* Area of Interest — Tappable Sharp Architectural Chips */}
-          <div>
-            <p className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-3">
-              Area of Interest
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                aria-pressed={service === ""}
-                onClick={() => setService("")}
-                className={`px-3.5 py-2.5 border text-left text-xs font-mono uppercase tracking-[0.1em] transition-colors rounded-none ${
-                  service === ""
-                    ? "border-champagne bg-champagne/10 text-ice"
-                    : "border-white/[0.12] bg-midnight/40 text-silver hover:border-white/30 hover:text-ice"
-                }`}
-              >
-                General Advisory
-              </button>
-              {SERVICES.map((item) => {
-                const active = service === item.slug;
-                return (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setService(item.slug)}
-                    className={`px-3.5 py-2.5 border text-left text-xs font-mono uppercase tracking-[0.08em] transition-colors rounded-none flex items-center justify-between gap-2 ${
-                      active
-                        ? "border-champagne bg-champagne/10 text-ice"
-                        : "border-white/[0.12] bg-midnight/40 text-silver hover:border-white/30 hover:text-ice"
-                    }`}
-                  >
-                    <span className="truncate">{item.title}</span>
-                    <span
-                      className={`text-[10px] shrink-0 ${
-                        active ? "text-champagne" : "text-steel"
-                      }`}
-                    >
-                      {item.index}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+          {/* Row 1: Name & Email */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="contact-name"
-                className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
               >
                 Full Name *
               </label>
@@ -331,12 +289,15 @@ export function ContactForm() {
                 type="text"
                 required
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name or representative"
-                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-4 py-3 text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                }}
+                placeholder="Name or representative"
+                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-3.5 py-2.5 text-sm sm:text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
               />
               {errors.name && (
-                <p className="mt-2 text-xs text-error" role="alert">
+                <p className="mt-1.5 text-xs text-error" role="alert">
                   {errors.name}
                 </p>
               )}
@@ -345,7 +306,7 @@ export function ContactForm() {
             <div>
               <label
                 htmlFor="contact-email"
-                className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
               >
                 Private Email *
               </label>
@@ -355,23 +316,27 @@ export function ContactForm() {
                 type="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                }}
                 placeholder="name@domain.com"
-                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-4 py-3 text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
+                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-3.5 py-2.5 text-sm sm:text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
               />
               {errors.email && (
-                <p className="mt-2 text-xs text-error" role="alert">
+                <p className="mt-1.5 text-xs text-error" role="alert">
                   {errors.email}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+          {/* Row 2: Phone (Digits Only) & I Am (Custom Dropdown) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
               >
                 Phone (Optional)
               </label>
@@ -379,97 +344,116 @@ export function ContactForm() {
                 id="contact-phone"
                 name="phone"
                 type="tel"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                maxLength={15}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+971 ..."
-                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-4 py-3 text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
+                onChange={(e) => {
+                  const digitsOnly = e.target.value.replace(/\D/g, "");
+                  setPhone(digitsOnly);
+                  if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
+                }}
+                placeholder="971501234567"
+                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-3.5 py-2.5 text-sm sm:text-base text-ice placeholder:text-steel outline-none transition-colors rounded-none"
               />
+              {errors.phone && (
+                <p className="mt-1.5 text-xs text-error" role="alert">
+                  {errors.phone}
+                </p>
+              )}
             </div>
 
             <div>
-              <label
-                htmlFor="contact-audience"
-                className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
+              <span
+                id="contact-audience-label"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
               >
                 I Am
-              </label>
-              <select
+              </span>
+              <CustomSelect
                 id="contact-audience"
-                name="audience"
+                labelId="contact-audience-label"
                 value={audience}
-                onChange={(e) => setAudience(e.target.value)}
-                className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-4 py-3 text-base text-ice outline-none transition-colors rounded-none"
-              >
-                <option value="" className="bg-navy">
-                  Select profile (optional)
-                </option>
-                {AUDIENCES.map((item) => (
-                  <option key={item.id} value={item.title} className="bg-navy">
-                    {item.title}
-                  </option>
-                ))}
-              </select>
+                onChange={setAudience}
+                placeholder="Select profile (optional)"
+                options={AUDIENCE_OPTIONS}
+              />
             </div>
           </div>
 
+          {/* Row 3: Area of Interest (Custom Dropdown) */}
+          <div>
+            <span
+              id="contact-service-label"
+              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
+            >
+              Area of Interest
+            </span>
+            <CustomSelect
+              id="contact-service"
+              labelId="contact-service-label"
+              value={service}
+              onChange={setService}
+              placeholder="General Advisory"
+              options={SERVICE_OPTIONS}
+            />
+          </div>
+
+          {/* Message */}
           <div>
             <label
               htmlFor="contact-message"
-              className="block font-mono text-[11px] uppercase tracking-[0.14em] text-silver mb-2"
+              className="block font-mono text-[10px] uppercase tracking-[0.14em] text-silver mb-1.5"
             >
               Brief Overview *
             </label>
             <textarea
               id="contact-message"
               name="message"
-              rows={4}
+              rows={3}
               required
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+              }}
               placeholder="Share only what you are comfortable with prior to an NDA."
-              className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-4 py-3 text-base text-ice placeholder:text-steel outline-none transition-colors resize-y rounded-none"
+              className="w-full bg-midnight/60 border border-white/[0.12] focus:border-champagne px-3.5 py-2.5 text-sm sm:text-base text-ice placeholder:text-steel outline-none transition-colors resize-y rounded-none"
             />
             {errors.message && (
-              <p className="mt-2 text-xs text-error" role="alert">
+              <p className="mt-1.5 text-xs text-error" role="alert">
                 {errors.message}
               </p>
             )}
           </div>
 
-          <div className="space-y-3.5 pt-1">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={urgent}
-                onChange={(e) => setUrgent(e.target.checked)}
-                className="mt-1 h-4 w-4 accent-champagne bg-midnight border-charcoal shrink-0"
-              />
-              <span className="text-sm text-platinum">
-                This is a time-sensitive or active reputational matter.
-              </span>
-            </label>
-
-            <label className="flex items-start gap-3 cursor-pointer">
+          {/* Consent Disclaimer */}
+          <div>
+            <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-                className="mt-1 h-4 w-4 accent-champagne bg-midnight border-charcoal shrink-0"
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (errors.consent) setErrors((prev) => ({ ...prev, consent: undefined }));
+                }}
+                className="mt-0.5 h-4 w-4 accent-champagne bg-midnight border-charcoal shrink-0"
               />
-              <span className="text-sm text-platinum">
+              <span className="text-xs sm:text-sm text-platinum leading-snug">
                 I understand this composes a private email inquiry to{" "}
                 <span className="text-ice">{SITE.email}</span> and does not
                 establish an advisory engagement until confirmed in writing.
               </span>
             </label>
             {errors.consent && (
-              <p className="text-xs text-error" role="alert">
+              <p className="mt-1.5 text-xs text-error" role="alert">
                 {errors.consent}
               </p>
             )}
           </div>
 
-          <div className="pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-charcoal">
+          {/* Submit Row */}
+          <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-charcoal">
             <Button
               type="submit"
               icon="arrow-up-right"
@@ -477,27 +461,27 @@ export function ContactForm() {
             >
               {urgent ? "Dispatch Urgent Inquiry" : "Book Private Consultation"}
             </Button>
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-silver text-center sm:text-right">
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-silver text-center sm:text-right">
               NDA available prior to disclosure
             </p>
           </div>
 
-          {/* Direct Alternative Bar */}
-          <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          {/* Compact Single-Line Direct Alternative */}
+          <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-3 text-[11px] font-mono">
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 font-mono text-[11px] text-silver hover:text-champagne transition-colors text-left"
+              className="inline-flex items-center gap-1.5 text-silver hover:text-champagne transition-colors"
             >
               {emailCopied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-champagne shrink-0" aria-hidden="true" />
-                  <span className="text-champagne">Copied {SITE.email}</span>
+                  <span className="text-champagne">Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Copy {SITE.email}</span>
+                  <span className="truncate">Copy {SITE.email}</span>
                 </>
               )}
             </button>
@@ -505,9 +489,9 @@ export function ContactForm() {
               href={SITE.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-platinum hover:text-champagne transition-colors"
+              className="group shrink-0 inline-flex items-center gap-1 uppercase tracking-[0.1em] text-platinum hover:text-champagne transition-colors"
             >
-              <span>Prefer Instagram DM?</span>
+              <span>Instagram DM</span>
               <ArrowUpRight
                 className="w-3.5 h-3.5 text-champagne group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
                 aria-hidden="true"
