@@ -21,7 +21,7 @@ export const SITE = {
     { label: "Process", href: "/process/" },
     { label: "About", href: "/about/" },
   ],
-  ctaLabel: "Request a Private Consultation",
+  ctaLabel: "Book Private Consultation",
   urgentLabel: "Urgent matter? Crisis Response",
   disclaimers: {
     contentRemoval:

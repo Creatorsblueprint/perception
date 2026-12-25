@@ -121,18 +121,17 @@ export function VisualBento() {
           </SpotlightCard>
 
           {/* Card 3: Keynote Reach Metrics — 100M / 450+ / 75 */}
-          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none p-6 sm:p-10 min-h-[300px] sm:min-h-[420px]">
-            <div className="h-full flex flex-col justify-between gap-8">
+          <SpotlightCard className="lg:col-span-5 border border-charcoal bg-navy/60 rounded-none min-h-[300px] sm:min-h-[420px]">
+            <Link
+              href="/services/creator-network/"
+              className="group h-full flex flex-col justify-between gap-8 p-6 sm:p-10"
+            >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne px-3 py-1 bg-midnight/75 border border-white/[0.12]">
                   03 · Amplify &amp; Reach
                 </span>
-                <span
-                  title={SITE.disclaimers.audience}
-                  aria-label={SITE.disclaimers.audience}
-                  className="text-silver hover:text-ice cursor-help"
-                >
-                  <Info className="w-4 h-4" aria-hidden="true" />
+                <span className="w-10 h-10 bg-midnight/75 border border-white/[0.16] flex items-center justify-center text-ice group-hover:bg-champagne group-hover:text-midnight group-hover:border-champagne transition-all duration-200">
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
 
@@ -140,8 +139,15 @@ export function VisualBento() {
                 <p className="font-serif text-6xl sm:text-8xl text-ice leading-none">
                   <CountUp value={100} suffix="M" />
                 </p>
-                <p className="mt-3 text-sm text-silver">
-                  Combined potential creator audience
+                <p className="mt-3 text-sm text-silver flex items-center gap-2">
+                  <span>Combined potential creator audience</span>
+                  <span
+                    title={SITE.disclaimers.audience}
+                    aria-label={SITE.disclaimers.audience}
+                    className="text-silver hover:text-ice cursor-help inline-flex shrink-0"
+                  >
+                    <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
                 </p>
 
                 <div className="mt-6 flex items-end gap-1.5 h-10" aria-hidden="true">
@@ -170,25 +176,16 @@ export function VisualBento() {
                     Creators
                   </p>
                 </div>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="font-serif text-4xl text-ice leading-none">
-                      <CountUp value={75} />
-                    </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-silver mt-2">
-                      Nationalities
-                    </p>
-                  </div>
-                  <Link
-                    href="/services/creator-network/"
-                    aria-label="Explore Creator Network"
-                    className="w-10 h-10 bg-midnight/75 border border-white/[0.16] flex items-center justify-center text-ice hover:bg-champagne hover:text-midnight hover:border-champagne transition-all duration-200"
-                  >
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
+                <div>
+                  <p className="font-serif text-4xl text-ice leading-none">
+                    <CountUp value={75} />
+                  </p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-silver mt-2">
+                    Nationalities
+                  </p>
                 </div>
               </div>
-            </div>
+            </Link>
           </SpotlightCard>
 
           {/* Card 4: Private Advisory */}

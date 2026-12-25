@@ -5,7 +5,7 @@ export const HOME_CONTENT = {
     supporting:
       "We help individuals and organisations protect their reputation, strengthen their public identity and strategically shape how they are perceived.",
     region: "Dubai · Middle East · Global Reach",
-    primaryCta: "Request a Private Consultation",
+    primaryCta: "Book Private Consultation",
     secondaryCta: "Explore Services",
   },
   statement: {
